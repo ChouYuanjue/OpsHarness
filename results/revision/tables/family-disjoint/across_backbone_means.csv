@@ -1,0 +1,17 @@
+method,dataset,weighting,mean,note
+no-evolve,OpenRCA,Query-pooled,35.97014925373134,descriptive equal-backbone mean; backbones are not independent repetitions
+no-evolve,OpenRCA,Fold-equal,35.933049059257954,descriptive equal-backbone mean; backbones are not independent repetitions
+no-evolve,RCAEval,Query-pooled,45.80246913580247,descriptive equal-backbone mean; backbones are not independent repetitions
+no-evolve,RCAEval,Fold-equal,45.80246913580247,descriptive equal-backbone mean; backbones are not independent repetitions
+Raw-history,OpenRCA,Query-pooled,34.50248756218905,descriptive equal-backbone mean; backbones are not independent repetitions
+Raw-history,OpenRCA,Fold-equal,34.60257393405362,descriptive equal-backbone mean; backbones are not independent repetitions
+Raw-history,RCAEval,Query-pooled,51.944444444444436,descriptive equal-backbone mean; backbones are not independent repetitions
+Raw-history,RCAEval,Fold-equal,51.944444444444436,descriptive equal-backbone mean; backbones are not independent repetitions
+ExpeL-RCA,OpenRCA,Query-pooled,36.54228855721393,descriptive equal-backbone mean; backbones are not independent repetitions
+ExpeL-RCA,OpenRCA,Fold-equal,36.53807986375684,descriptive equal-backbone mean; backbones are not independent repetitions
+ExpeL-RCA,RCAEval,Query-pooled,52.99382716049382,descriptive equal-backbone mean; backbones are not independent repetitions
+ExpeL-RCA,RCAEval,Fold-equal,52.99382716049382,descriptive equal-backbone mean; backbones are not independent repetitions
+Full,OpenRCA,Query-pooled,45.07462686567165,descriptive equal-backbone mean; backbones are not independent repetitions
+Full,OpenRCA,Fold-equal,45.108202430494494,descriptive equal-backbone mean; backbones are not independent repetitions
+Full,RCAEval,Query-pooled,60.74074074074074,descriptive equal-backbone mean; backbones are not independent repetitions
+Full,RCAEval,Fold-equal,60.74074074074074,descriptive equal-backbone mean; backbones are not independent repetitions

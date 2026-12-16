@@ -1,0 +1,67 @@
+{
+  "dataset_name": "rcaeval-tt",
+  "schema": {
+    "timestamp_col": "series[*][0]",
+    "component_col": "metric_key_prefix",
+    "metric_name_col": "metric_key",
+    "metric_value_col": "series[*][1]",
+    "metric_layout": "json_metric_series",
+    "metric_key_pattern": "{component}_{metric_type}",
+    "metric_key_split": "rsplit('_', 1)"
+  },
+  "source_schemas": {
+    "metrics": {
+      "metrics_json": {
+        "file_pattern": "RCAEval-Incident-*/metrics.json",
+        "layout": "json_metric_series",
+        "timestamp_col": "series[*][0]",
+        "component_col": "metric_key_prefix",
+        "metric_name_col": "metric_key",
+        "metric_value_col": "series[*][1]",
+        "metric_key_split": "rsplit('_', 1)",
+        "series_timestamp_index": 0,
+        "series_value_index": 1,
+        "timestamp_unit": "s",
+        "entity_level": "component"
+      }
+    },
+    "logs": {
+      "logs_csv": {
+        "file_pattern": "RCAEval-Incident-*/logs.csv",
+        "timestamp_col": "timestamp",
+        "component_col": "container_name",
+        "message_col": "message",
+        "timestamp_unit": "s",
+        "missing_cases": [
+          "RCAEval-Incident-001"
+        ],
+        "redact_message_by_default": true
+      }
+    },
+    "traces": {
+      "traces_csv": {
+        "file_pattern": "RCAEval-Incident-*/traces.csv",
+        "timestamp_col": "startTimeMillis",
+        "component_col": "serviceName",
+        "parent_span_id_col": "parentSpanID",
+        "span_id_col": "spanID",
+        "trace_id_col": "traceID",
+        "duration_col": "duration",
+        "operation_col": "operationName",
+        "status_col": "statusCode",
+        "timestamp_unit": "ms",
+        "alternate_timestamp_col": "startTime",
+        "alternate_timestamp_unit": "us"
+      }
+    },
+    "query_index": {
+      "query_csv": {
+        "file_pattern": "query.csv",
+        "query_id_col": "query_index",
+        "incident_col": "incident",
+        "instruction_col": "instruction"
+      }
+    }
+  },
+  "tool_parameters": {}
+}

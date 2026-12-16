@@ -1,0 +1,62 @@
+{
+  "dataset_name": "openrca-bank",
+  "schema": {
+    "timestamp_col": "timestamp",
+    "component_col": "cmdb_id",
+    "metric_name_col": "kpi_name",
+    "metric_value_col": "value"
+  },
+  "source_schemas": {
+    "metrics": {
+      "metric_container": {
+        "file_pattern": "*/metric/metric_container.csv",
+        "layout": "long",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "metric_name_col": "kpi_name",
+        "metric_value_col": "value",
+        "timestamp_unit": "s",
+        "entity_type": "infrastructure_component"
+      },
+      "metric_app": {
+        "file_pattern": "*/metric/metric_app.csv",
+        "layout": "wide",
+        "timestamp_col": "timestamp",
+        "component_col": "tc",
+        "metric_columns": [
+          "rr",
+          "sr",
+          "cnt",
+          "mrt"
+        ],
+        "timestamp_unit": "s",
+        "entity_type": "transaction"
+      }
+    },
+    "logs": {
+      "log_service": {
+        "file_pattern": "*/log/log_service.csv",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "template_col": "log_name",
+        "message_col": "value",
+        "timestamp_unit": "s"
+      }
+    },
+    "traces": {
+      "trace_span": {
+        "file_pattern": "*/trace/trace_span.csv",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "parent_span_id_col": "parent_id",
+        "span_id_col": "span_id",
+        "trace_id_col": "trace_id",
+        "duration_col": "duration",
+        "operation_col": null,
+        "status_col": null,
+        "timestamp_unit": "ms"
+      }
+    }
+  },
+  "tool_parameters": {}
+}

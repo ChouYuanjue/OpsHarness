@@ -1,0 +1,18 @@
+{
+  "analysis_date": "2026-11-10",
+  "source_sha256": "ff473094a0fa035ac55222ed5e84608aec1b9dd72d290461f0505c137f561c5f",
+  "actual_run_records_author_confirmed": true,
+  "aggregate_scope": "mean_over_four_backbones",
+  "equal_evaluation_sample_counts_across_backbones": true,
+  "incident_case_query_same_accounting_unit_in_this_cost_report": true,
+  "monetary_basis": "actual_settled_USD",
+  "deepseek_accuracy_alias": "DeepSeek-V4",
+  "deepseek_actual_model": "DeepSeek-V4-Flash",
+  "includes_inner_outer_gates_baseline_reruns_failures_rejections_retries": true,
+  "reported_397_3_seconds_definition": "frequency_weighted_sum_of_stage_durations_per_accounting_unit",
+  "reported_325_seconds_definition": "source_reported_end_to_end_query_diagnosis_latency",
+  "original_record_sha256": "ff473094a0fa035ac55222ed5e84608aec1b9dd72d290461f0505c137f561c5f",
+  "packaging_note": "Input SHA256 binds the anonymous normalized export; original_record_sha256 identifies the unchanged author record. Numeric named arrays are unchanged.",
+  "evidence_type": "author_confirmed_lifecycle_accounting_and_reported_stage_aggregates",
+  "verification_scope": "frequency_weighted_stage_accounting_and_equal_sample_mean_of_settled_backbone_costs"
+}

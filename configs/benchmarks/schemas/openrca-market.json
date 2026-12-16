@@ -1,0 +1,101 @@
+{
+  "dataset_name": "openrca-market",
+  "schema": {
+    "timestamp_col": "timestamp",
+    "component_col": "cmdb_id",
+    "metric_name_col": "kpi_name",
+    "metric_value_col": "value"
+  },
+  "source_schemas": {
+    "metrics": {
+      "metric_service": {
+        "file_pattern": "cloudbed-*/telemetry/*/metric/metric_service.csv",
+        "layout": "wide",
+        "timestamp_col": "timestamp",
+        "component_col": "service",
+        "metric_columns": [
+          "rr",
+          "sr",
+          "mrt",
+          "count"
+        ],
+        "timestamp_unit": "s"
+      },
+      "metric_container": {
+        "file_pattern": "cloudbed-*/telemetry/*/metric/metric_container.csv",
+        "layout": "long",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "metric_name_col": "kpi_name",
+        "metric_value_col": "value",
+        "timestamp_unit": "s",
+        "entity_level": "container"
+      },
+      "metric_runtime": {
+        "file_pattern": "cloudbed-*/telemetry/*/metric/metric_runtime.csv",
+        "layout": "long",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "metric_name_col": "kpi_name",
+        "metric_value_col": "value",
+        "timestamp_unit": "s",
+        "entity_level": "runtime_instance"
+      },
+      "metric_node": {
+        "file_pattern": "cloudbed-*/telemetry/*/metric/metric_node.csv",
+        "layout": "long",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "metric_name_col": "kpi_name",
+        "metric_value_col": "value",
+        "timestamp_unit": "s",
+        "entity_level": "node"
+      },
+      "metric_mesh": {
+        "file_pattern": "cloudbed-*/telemetry/*/metric/metric_mesh.csv",
+        "layout": "long",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "metric_name_col": "kpi_name",
+        "metric_value_col": "value",
+        "timestamp_unit": "s",
+        "entity_level": "mesh_edge",
+        "csv_parser_required": true
+      }
+    },
+    "logs": {
+      "log_service": {
+        "file_pattern": "cloudbed-*/telemetry/*/log/log_service.csv",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "template_col": "log_name",
+        "message_col": "value",
+        "timestamp_unit": "s"
+      },
+      "log_proxy": {
+        "file_pattern": "cloudbed-*/telemetry/*/log/log_proxy.csv",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "template_col": "log_name",
+        "message_col": "value",
+        "timestamp_unit": "s"
+      }
+    },
+    "traces": {
+      "trace_span": {
+        "file_pattern": "cloudbed-*/telemetry/*/trace/trace_span.csv",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "parent_span_id_col": "parent_span",
+        "span_id_col": "span_id",
+        "trace_id_col": "trace_id",
+        "duration_col": "duration",
+        "operation_col": "operation_name",
+        "status_col": "status_code",
+        "type_col": "type",
+        "timestamp_unit": "ms"
+      }
+    }
+  },
+  "tool_parameters": {}
+}

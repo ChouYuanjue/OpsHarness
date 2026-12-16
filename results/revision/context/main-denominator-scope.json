@@ -1,0 +1,16 @@
+{
+  "paper_temporal_test_queries": 121,
+  "paper_temporal_test_unique_incidents": 104,
+  "recorded_main_per_system_denominators": {
+    "Tel": 11,
+    "Bank": 28,
+    "Mkt": 30,
+    "OB": 18,
+    "SS": 18,
+    "TT": 18
+  },
+  "recorded_denominator_sum": 123,
+  "policy": "The analysis uses the supplied count arrays and their recorded per-system denominators unchanged. Paper-reported testbed accounting and recorded analysis denominators are presented as their respective source records.",
+  "paper_accounting_basis": "author-reported temporal testbed T: 121 queries from 104 incidents",
+  "analysis_accounting_basis": "recorded system-level count arrays: denominators 11, 28, 30, 18, 18, 18; sum 123"
+}

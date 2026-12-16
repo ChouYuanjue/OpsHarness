@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+# Preserve the exact bytes for numeric checksums and license snapshots.
+results/revision/** -text -whitespace
+THIRD_PARTY_LICENSES.txt -text -whitespace
+licenses/** -text -whitespace
+evolve/standard_eval/*.py -text -whitespace

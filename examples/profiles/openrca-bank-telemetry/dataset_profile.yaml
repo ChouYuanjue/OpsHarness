@@ -1,0 +1,380 @@
+# OpsHarness Dataset Profile - OpenRCA Bank Telemetry
+
+dataset:
+  name: "openrca-bank-telemetry"
+  path: "/path/to/datasets/OpenRCA/Bank/telemetry"
+  organization: "time_series"
+  format: "csv"
+  description: >
+    OpenRCA Bank telemetry dataset scoped to the telemetry directory. Data is
+    partitioned by Asia/Shanghai local date directories such as 2021_03_04.
+    Each date partition contains metric, log, and trace CSV sources for a
+    banking microservice platform.
+  external_knowledge_paths:
+    - "/path/to/knowledge/OpenRCA/bank.md"
+
+time:
+  timezone: "Asia/Shanghai"
+  timestamp_unit: "mixed"
+  time_range:
+    - "2021-03-04 00:00:00+08:00"
+    - "2021-03-25 23:59:00+08:00"
+  source_units:
+    metrics: "s"
+    logs: "s"
+    traces: "mixed"
+  date_partitions:
+    - "2021_03_04"
+    - "2021_03_05"
+    - "2021_03_06"
+    - "2021_03_07"
+    - "2021_03_09"
+    - "2021_03_10"
+    - "2021_03_12"
+    - "2021_03_23"
+    - "2021_03_24"
+    - "2021_03_25"
+
+entities:
+  description: >
+    Metrics, logs, and traces identify infrastructure components with cmdb_id.
+    metric_app.csv is a separate wide-format transaction KPI table using tc
+    values such as ServiceTest1. Infrastructure components span gateways
+    (IG/MG), Apache web servers, Tomcat application servers, MySQL, Redis, and
+    docker hosts. Trace cmdb_id values use the same component vocabulary but
+    timestamp precision can change between partitions.
+  types:
+    gateway:
+      description: "Ingress or message gateway component."
+      id_col: "cmdb_id"
+      values: ["IG01", "IG02", "MG01", "MG02"]
+    web_server:
+      description: "Apache web server component."
+      id_col: "cmdb_id"
+      values: ["apache01", "apache02"]
+    application_server:
+      description: "Tomcat application server component."
+      id_col: "cmdb_id"
+      values: ["Tomcat01", "Tomcat02", "Tomcat03", "Tomcat04"]
+    database:
+      description: "MySQL database component."
+      id_col: "cmdb_id"
+      values: ["Mysql01", "Mysql02"]
+    cache:
+      description: "Redis cache component."
+      id_col: "cmdb_id"
+      values: ["Redis01", "Redis02"]
+    docker_host:
+      description: "Docker/container host component."
+      id_col: "cmdb_id"
+      values: ["dockerA1", "dockerA2", "dockerB1", "dockerB2"]
+    transaction:
+      description: "Application transaction or synthetic service-test KPI target from metric_app.csv."
+      id_col: "tc"
+      values:
+        - "ServiceTest1"
+        - "ServiceTest2"
+        - "ServiceTest3"
+        - "ServiceTest4"
+        - "ServiceTest5"
+        - "ServiceTest6"
+        - "ServiceTest7"
+        - "ServiceTest8"
+        - "ServiceTest9"
+        - "ServiceTest10"
+        - "ServiceTest11"
+
+sources:
+  metrics:
+    available: true
+    file_pattern: "*/metric/*.csv"
+    format: "csv"
+    description: >
+      Metrics are date-partitioned. metric_container.csv is a long-format table
+      with timestamp, cmdb_id, kpi_name, and value. metric_app.csv is a
+      wide-format transaction KPI table with rr, sr, cnt, mrt, and tc. Metrics
+      use Unix epoch seconds and are mostly sampled at 60 seconds.
+    columns:
+      - "timestamp"
+      - "cmdb_id"
+      - "kpi_name"
+      - "value"
+      - "rr"
+      - "sr"
+      - "cnt"
+      - "mrt"
+      - "tc"
+    schema:
+      timestamp: "timestamp"
+      entity:
+        gateway: "cmdb_id"
+        web_server: "cmdb_id"
+        application_server: "cmdb_id"
+        database: "cmdb_id"
+        cache: "cmdb_id"
+        docker_host: "cmdb_id"
+        transaction: "tc"
+      metric_name: "kpi_name"
+      metric_value: "value"
+    sampling_interval: "mostly 60s"
+    layout_variants:
+      metric_container:
+        file_pattern: "*/metric/metric_container.csv"
+        layout: "long"
+        entity_type: "infrastructure_component"
+        row_count: 12218094
+        columns: ["timestamp", "cmdb_id", "kpi_name", "value"]
+        schema:
+          timestamp: "timestamp"
+          entity: "cmdb_id"
+          metric_name: "kpi_name"
+          metric_value: "value"
+        timestamp_unit: "s"
+      metric_app:
+        file_pattern: "*/metric/metric_app.csv"
+        layout: "wide"
+        entity_type: "transaction"
+        row_count: 130743
+        columns: ["timestamp", "rr", "sr", "cnt", "mrt", "tc"]
+        schema:
+          timestamp: "timestamp"
+          entity: "tc"
+          metric_columns: ["rr", "sr", "cnt", "mrt"]
+        timestamp_unit: "s"
+    categories:
+      application_kpi: ["rr", "sr", "cnt", "mrt"]
+      cpu: ["*CPU*", "*Cpu*", "*CPULoad*", "*CpuPercent*", "*used_cpu*"]
+      memory: ["*MEM*", "*Mem*", "*Memory*", "*HeapMemory*", "*used_memory*", "*maxmemory*"]
+      disk_io: ["*LOCALDISK*", "*DSK*", "*Disk*", "*Innodb data read*", "*Innodb data write*", "*fsync*"]
+      disk_space: ["*FILESYSTEM*", "*FSCapacity*", "*FSAvailableSpace*", "*FSUsedSpace*", "*FileSizeMB*", "*DirSizeMB*"]
+      network: ["*NETWORK*", "*Network*", "*TCP*", "*NET*", "*NtpServerTimeOffset*"]
+      jvm: ["*JVM*", "*Tomcat-Threads*", "*Tomcat-Requests*", "*Tomcat-Sessions*", "*gc*"]
+      mysql: ["Mysql-MySQL_3306_*", "*Innodb*", "*ThreadsRunning*", "*SlowQueries*"]
+      redis: ["redis-Redis_6379_*"]
+      container_runtime: ["Container-DOCKER_CONTAINER_*"]
+      process_system: ["*PROCESS*", "*SYSTEM*", "*ZABBIX*", "*Host_Uptime*"]
+
+  logs:
+    available: true
+    file_pattern: "*/log/*.csv"
+    format: "csv"
+    description: >
+      Raw service logs are stored in log_service.csv with timestamp seconds,
+      cmdb_id, log_name, and value. Some dates also include
+      log_service_with_datetime.csv, which duplicates the raw log schema and
+      adds Asia/Shanghai datetime columns. Some dates include a small
+      network_anomalies.csv summary of log-derived network anomaly intervals.
+    columns:
+      - "log_id"
+      - "timestamp"
+      - "datetime"
+      - "datetime_str"
+      - "cmdb_id"
+      - "log_name"
+      - "value"
+      - "start_time"
+      - "end_time"
+      - "first_anomaly_time"
+      - "component_type"
+      - "anomaly_component"
+      - "log_count"
+      - "avg_count"
+      - "ratio"
+      - "historical_log_count"
+      - "other_components"
+    schema:
+      timestamp: "timestamp"
+      entity:
+        gateway: "cmdb_id"
+        web_server: "cmdb_id"
+        application_server: "cmdb_id"
+        database: "cmdb_id"
+        cache: "cmdb_id"
+        docker_host: "cmdb_id"
+      message: "value"
+      level: null
+      template: "log_name"
+      trace_id: null
+    layout_variants:
+      log_service:
+        file_pattern: "*/log/log_service.csv"
+        timestamp_unit: "s"
+        columns: ["log_id", "timestamp", "cmdb_id", "log_name", "value"]
+      log_service_with_datetime:
+        file_pattern: "*/log/log_service_with_datetime.csv"
+        timestamp_unit: "s"
+        present_partitions: ["2021_03_07", "2021_03_10", "2021_03_24"]
+        columns: ["log_id", "timestamp", "datetime", "datetime_str", "cmdb_id", "log_name", "value"]
+      network_anomalies:
+        file_pattern: "*/log/network_anomalies.csv"
+        timestamp_unit: "Asia/Shanghai datetime strings"
+        present_partitions: ["2021_03_07", "2021_03_09", "2021_03_10", "2021_03_12", "2021_03_24"]
+        columns: ["start_time", "end_time", "first_anomaly_time", "component_type", "anomaly_component", "log_count", "avg_count", "ratio", "historical_log_count", "other_components"]
+
+  traces:
+    available: true
+    file_pattern: "*/trace/trace_span.csv"
+    format: "csv"
+    description: >
+      Distributed span data. Probe timestamp per file for epoch seconds or
+      milliseconds. Duration appears to be milliseconds independently of start
+      precision. Each date partition has one large trace file,
+      ranging from about 536 MB to 2.5 GB.
+    columns:
+      - "timestamp"
+      - "cmdb_id"
+      - "parent_id"
+      - "span_id"
+      - "trace_id"
+      - "duration"
+    schema:
+      trace_id: "trace_id"
+      span_id: "span_id"
+      parent_span_id: "parent_id"
+      timestamp: "timestamp"
+      duration: "duration"
+      entity:
+        gateway: "cmdb_id"
+        web_server: "cmdb_id"
+        application_server: "cmdb_id"
+        database: "cmdb_id"
+        cache: "cmdb_id"
+        docker_host: "cmdb_id"
+      operation: null
+      status: null
+
+extra_sources:
+  query_index:
+    available: true
+    file_pattern: "../query.csv"
+    format: "csv"
+    description: >
+      Parent-level incident/query index with 137 lines. Contents were not
+      inspected during setup to avoid accidental label leakage.
+    access_policy: "metadata_only"
+    columns: []
+    schema: {}
+  network_anomaly_summary:
+    available: true
+    file_pattern: "*/log/network_anomalies.csv"
+    format: "csv"
+    description: >
+      Small log-derived anomaly summary present on selected dates. It lists
+      anomaly windows and components, so use it as telemetry evidence only after
+      cross-checking with raw logs, metrics, and traces.
+    access_policy: "normal"
+    columns: ["start_time", "end_time", "first_anomaly_time", "component_type", "anomaly_component", "log_count", "avg_count", "ratio", "historical_log_count", "other_components"]
+    schema:
+      start_time: "start_time"
+      end_time: "end_time"
+      first_anomaly_time: "first_anomaly_time"
+      component: "anomaly_component"
+
+stats:
+  num_cases: null
+  num_query_lines: 137
+  num_date_partitions: 10
+  num_entities:
+    gateway: 4
+    web_server: 2
+    application_server: 4
+    database: 2
+    cache: 2
+    docker_host: 4
+    transaction: 11
+  num_metrics:
+    metric_container: 497
+    metric_app: 4
+    total_observed: 501
+  metric_rows:
+    metric_container: 12218094
+    metric_app: 130743
+    total_observed: 12348837
+  source_sizes_approx:
+    total: "27 GB"
+    per_date_metrics: "83-101 MB"
+    per_date_logs: "73-945 MB"
+    per_date_traces: "536 MB-2.5 GB"
+
+possible_root_cause_components:
+  - "IG01"
+  - "IG02"
+  - "MG01"
+  - "MG02"
+  - "apache01"
+  - "apache02"
+  - "Tomcat01"
+  - "Tomcat02"
+  - "Tomcat03"
+  - "Tomcat04"
+  - "Mysql01"
+  - "Mysql02"
+  - "Redis01"
+  - "Redis02"
+  - "dockerA1"
+  - "dockerA2"
+  - "dockerB1"
+  - "dockerB2"
+  - "ServiceTest1"
+  - "ServiceTest2"
+  - "ServiceTest3"
+  - "ServiceTest4"
+  - "ServiceTest5"
+  - "ServiceTest6"
+  - "ServiceTest7"
+  - "ServiceTest8"
+  - "ServiceTest9"
+  - "ServiceTest10"
+  - "ServiceTest11"
+
+possible_root_cause_reasons:
+  - "high CPU usage"
+  - "high memory usage"
+  - "network latency"
+  - "network packet loss"
+  - "high disk I/O read usage"
+  - "high disk space usage"
+  - "high JVM CPU load"
+  - "JVM Out of Memory (OOM) Heap"
+
+domain_context:
+  scenario: "banking platform"
+  architecture: "microservice"
+  topology_description: >
+    Banking microservice platform with gateway, Apache, Tomcat, MySQL, Redis,
+    and docker-host components. Trace spans provide parent-child relationships
+    through parent_id and span_id but do not expose operation or status columns.
+  characteristics:
+    - "Date-partitioned telemetry with metrics, logs, and traces."
+    - "Metrics and logs use epoch seconds. Validate trace epoch units per file."
+    - "metric_app.csv captures transaction-level KPIs; metric_container.csv captures infrastructure KPIs."
+    - "The system is deployed in China/Hong Kong/Singapore context; use Asia/Shanghai / UTC+8 for datetime analysis."
+
+notes: >
+  Use Asia/Shanghai (UTC+8) for all datetime analysis. For diagnosis windows,
+  select only overlapping telemetry/YYYY_MM_DD partitions before reading data.
+  Compare sample timestamps with the query date before filtering traces.
+  Coarse start times cannot resolve subsecond interval overlap.
+  metric_app.csv is wide-format and must be melted
+  into rr/sr/cnt/mrt rows when using algorithms that expect metric_name/value.
+  log and trace files are large; always use selected columns and streaming
+  filters rather than loading full day files.
+
+quality:
+  known_missing_sources: []
+  known_issues:
+    - "log_service_with_datetime.csv exists only on 2021_03_07, 2021_03_10, and 2021_03_24."
+    - "network_anomalies.csv exists only on 2021_03_07, 2021_03_09, 2021_03_10, 2021_03_12, and 2021_03_24."
+    - "Trace files are large and spans may start just outside the local date boundary."
+    - "query.csv contents were not inspected during setup and should be treated as metadata-only unless an evaluation workflow explicitly reads it."
+
+tool_hints:
+  stable_anomaly_recovery:
+    description: "Good default for transient KPI spikes and recoveries in rr/sr/mrt/cnt and infrastructure metrics."
+    parameters: {}
+  causal_evidence:
+    description: "Use metrics, log anomaly burden, and trace duration/topology evidence together."
+    parameters: {}
+  role_alignment:
+    description: "Rank early high-magnitude component evidence while checking whether traces/logs support propagation vs primary cause."
+    parameters: {}

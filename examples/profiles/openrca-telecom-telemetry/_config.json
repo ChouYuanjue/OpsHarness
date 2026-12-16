@@ -1,0 +1,85 @@
+{
+  "dataset_name": "openrca-telecom-telemetry",
+  "schema": {
+    "timestamp_col": "timestamp",
+    "component_col": "cmdb_id",
+    "metric_name_col": "name",
+    "metric_value_col": "value"
+  },
+  "source_schemas": {
+    "metrics": {
+      "metric_service": {
+        "file_pattern": "*/metric/metric_service.csv",
+        "layout": "long",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "metric_name_col": "name",
+        "metric_value_col": "value",
+        "timestamp_unit": "ms",
+        "entity_type": "database"
+      },
+      "metric_container": {
+        "file_pattern": "*/metric/metric_container.csv",
+        "layout": "long",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "metric_name_col": "name",
+        "metric_value_col": "value",
+        "timestamp_unit": "ms",
+        "entity_type": "container"
+      },
+      "metric_middleware": {
+        "file_pattern": "*/metric/metric_middleware.csv",
+        "layout": "long",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "metric_name_col": "name",
+        "metric_value_col": "value",
+        "timestamp_unit": "ms",
+        "entity_type": "redis"
+      },
+      "metric_node": {
+        "file_pattern": "*/metric/metric_node.csv",
+        "layout": "long",
+        "timestamp_col": "timestamp",
+        "component_col": "cmdb_id",
+        "metric_name_col": "name",
+        "metric_value_col": "value",
+        "timestamp_unit": "ms",
+        "entity_type": "host"
+      },
+      "metric_app": {
+        "file_pattern": "*/metric/metric_app.csv",
+        "layout": "wide",
+        "timestamp_col": "startTime",
+        "component_col": "serviceName",
+        "metric_columns": [
+          "avg_time",
+          "num",
+          "succee_num",
+          "succee_rate"
+        ],
+        "timestamp_unit": "ms",
+        "entity_type": "app_service"
+      }
+    },
+    "logs": {},
+    "traces": {
+      "trace_span": {
+        "file_pattern": "*/trace/trace_span.csv",
+        "timestamp_col": "startTime",
+        "duration_col": "elapsedTime",
+        "component_col": "cmdb_id",
+        "downstream_component_col": "dsName",
+        "service_col": "serviceName",
+        "operation_col": "callType",
+        "status_col": "success",
+        "trace_id_col": "traceId",
+        "span_id_col": "id",
+        "parent_span_id_col": "pid",
+        "timestamp_unit": "ms"
+      }
+    }
+  },
+  "tool_parameters": {}
+}

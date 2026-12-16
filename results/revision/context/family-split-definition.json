@@ -1,0 +1,42 @@
+{
+  "folds": {
+    "A": [
+      "DELAY",
+      "LOSS"
+    ],
+    "B": [
+      "CPU",
+      "MEM"
+    ],
+    "C": [
+      "DISK",
+      "SOCKET"
+    ]
+  },
+  "test_record_counts": {
+    "OpenRCA": [
+      121,
+      120,
+      94
+    ],
+    "RCAEval": [
+      90,
+      90,
+      90
+    ]
+  },
+  "candidate_history_record_counts": {
+    "OpenRCA": [
+      214,
+      215,
+      241
+    ],
+    "RCAEval": [
+      180,
+      180,
+      180
+    ]
+  },
+  "unit": "evaluation queries or records",
+  "note": "Candidate-history counts describe the eligible pool. Realized source batches and verification bed B are selected within that pool."
+}

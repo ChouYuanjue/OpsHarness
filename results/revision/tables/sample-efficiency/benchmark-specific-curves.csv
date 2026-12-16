@@ -1,0 +1,11 @@
+benchmark,reported_history_size,history_size_unit,history_per_system,a1_pct,fixed_test_set_author_reported,summary_level,net_gain_pp,fraction_of_final_observed_gain
+OpenRCA,0,total across three systems with balanced sampling,0,37.1,True,reported_benchmark_mean,0.0,0.0
+OpenRCA,18,total across three systems with balanced sampling,6,43.5,True,reported_benchmark_mean,6.399999999999999,0.3975155279503104
+OpenRCA,36,total across three systems with balanced sampling,12,49.6,True,reported_benchmark_mean,12.5,0.7763975155279502
+OpenRCA,54,total across three systems with balanced sampling,18,53.2,True,reported_benchmark_mean,16.1,1.0
+OpenRCA,72,total across three systems with balanced sampling,24,53.2,True,reported_benchmark_mean,16.1,1.0
+RCAEval,0,per system,0,53.0,True,reported_benchmark_mean,0.0,0.0
+RCAEval,18,per system,18,62.3,True,reported_benchmark_mean,9.299999999999997,0.4869109947643979
+RCAEval,36,per system,36,68.1,True,reported_benchmark_mean,15.099999999999994,0.7905759162303664
+RCAEval,54,per system,54,71.4,True,reported_benchmark_mean,18.400000000000006,0.9633507853403147
+RCAEval,72,per system,72,72.1,True,reported_benchmark_mean,19.099999999999994,1.0

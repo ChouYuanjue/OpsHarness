@@ -1,0 +1,320 @@
+# 脱敏示例：使用前请按本机目录更新 dataset.path 与 external_knowledge_paths。
+# OpsHarness Dataset Profile - RCAEval Sock Shop
+
+dataset:
+  name: "ss"
+  path: "/path/to/datasets/RCAEval-OpsHarness/RCAEval-V2-Data/ss"
+  organization: "case_based"
+  format: "mixed"
+  description: >
+    RCAEval Sock Shop microservice incident dataset. The root contains 90
+    incident directories named RCAEval-Incident-001 through RCAEval-Incident-090.
+    Each incident directory contains metrics.json and logs.csv. A top-level
+    query.csv contains query input rows and is not telemetry.
+  external_knowledge_paths:
+    - "/path/to/knowledge/RCAEval/ss.md"
+
+time:
+  timezone: "Asia/Shanghai"
+  timestamp_unit: "s"
+  time_range:
+    - "2024-01-19 00:30:59+08:00"
+    - "2024-01-21 23:00:03+08:00"
+  source_units:
+    metrics: "s"
+    logs: "s"
+
+entities:
+  description: >
+    Component names are Sock Shop services, datastores, and supporting runtime
+    components. Metrics encode the component in the metric key before the final
+    underscore, for example carts_cpu -> carts. Logs use container_name directly.
+    Hyphenated names such as carts-db and front-end are canonical and should not
+    be normalized away.
+  types:
+    component:
+      description: "Sock Shop service, datastore, queue/runtime, or support component."
+      id_col: "metric_key prefix or container_name"
+      values:
+        - "carts"
+        - "carts-db"
+        - "catalogue"
+        - "catalogue-db"
+        - "front-end"
+        - "istio-init"
+        - "orders"
+        - "orders-db"
+        - "payment"
+        - "queue-master"
+        - "rabbitmq"
+        - "rabbitmq-exporter"
+        - "session-db"
+        - "shipping"
+        - "user"
+        - "user-db"
+
+sources:
+  metrics:
+    available: true
+    file_pattern: "RCAEval-Incident-*/metrics.json"
+    format: "json"
+    description: >
+      Per-incident metric time series. Each metrics.json is a JSON object whose
+      keys are metric names such as carts_cpu or front-end_latency-90. Each value
+      is a list of [timestamp, value] pairs. This is neither CSV long format nor
+      conventional wide table format; diagnosis code should iterate metric keys
+      and treat each key as the metric name.
+    columns:
+      - "metric_key"
+      - "series[][0]"
+      - "series[][1]"
+    schema:
+      timestamp: "series[][0]"
+      entity:
+        component: "metric_key prefix before final underscore"
+      metric_name: "metric_key"
+      metric_value: "series[][1]"
+    sampling_interval: "1s"
+    layout_variants:
+      metrics_json:
+        file_pattern: "RCAEval-Incident-*/metrics.json"
+        layout: "json_dict_series"
+        timestamp_unit: "s"
+        metric_key_role: "metric_name"
+        component_extraction: "metric_key.rsplit('_', 1)[0]"
+        metric_type_extraction: "metric_key.rsplit('_', 1)[1]"
+        series_item: "[timestamp, value]"
+    categories:
+      cpu:
+        - "carts-db_cpu"
+        - "carts_cpu"
+        - "catalogue-db_cpu"
+        - "catalogue_cpu"
+        - "front-end_cpu"
+        - "orders-db_cpu"
+        - "orders_cpu"
+        - "payment_cpu"
+        - "queue-master_cpu"
+        - "rabbitmq-exporter_cpu"
+        - "rabbitmq_cpu"
+        - "session-db_cpu"
+        - "shipping_cpu"
+        - "user-db_cpu"
+        - "user_cpu"
+      diskio:
+        - "carts-db_diskio"
+        - "carts_diskio"
+        - "catalogue-db_diskio"
+        - "catalogue_diskio"
+        - "orders-db_diskio"
+        - "orders_diskio"
+        - "payment_diskio"
+        - "queue-master_diskio"
+        - "rabbitmq_diskio"
+        - "session-db_diskio"
+        - "user-db_diskio"
+        - "user_diskio"
+      error:
+        - "carts_error"
+        - "catalogue_error"
+        - "front-end_error"
+        - "orders_error"
+        - "payment_error"
+        - "user_error"
+      latency-50:
+        - "carts_latency-50"
+        - "catalogue_latency-50"
+        - "front-end_latency-50"
+        - "orders_latency-50"
+        - "payment_latency-50"
+        - "shipping_latency-50"
+        - "user_latency-50"
+      latency-90:
+        - "carts_latency-90"
+        - "catalogue_latency-90"
+        - "front-end_latency-90"
+        - "orders_latency-90"
+        - "payment_latency-90"
+        - "shipping_latency-90"
+        - "user_latency-90"
+      mem:
+        - "carts-db_mem"
+        - "carts_mem"
+        - "catalogue-db_mem"
+        - "catalogue_mem"
+        - "front-end_mem"
+        - "istio-init_mem"
+        - "orders-db_mem"
+        - "orders_mem"
+        - "payment_mem"
+        - "queue-master_mem"
+        - "rabbitmq-exporter_mem"
+        - "rabbitmq_mem"
+        - "session-db_mem"
+        - "shipping_mem"
+        - "user-db_mem"
+        - "user_mem"
+      socket:
+        - "carts-db_socket"
+        - "carts_socket"
+        - "catalogue-db_socket"
+        - "catalogue_socket"
+        - "front-end_socket"
+        - "istio-init_socket"
+        - "orders-db_socket"
+        - "orders_socket"
+        - "payment_socket"
+        - "queue-master_socket"
+        - "rabbitmq-exporter_socket"
+        - "rabbitmq_socket"
+        - "session-db_socket"
+        - "shipping_socket"
+        - "user-db_socket"
+        - "user_socket"
+      workload:
+        - "carts_workload"
+        - "catalogue_workload"
+        - "front-end_workload"
+        - "orders_workload"
+        - "payment_workload"
+        - "shipping_workload"
+        - "user_workload"
+
+  logs:
+    available: true
+    file_pattern: "RCAEval-Incident-*/logs.csv"
+    format: "csv"
+    description: >
+      Per-incident application logs. CSV columns are timestamp, container_name,
+      and message. timestamp is Unix seconds. The message field contains raw
+      application or HTTP access text and may include embedded latency strings.
+    columns:
+      - "timestamp"
+      - "container_name"
+      - "message"
+    schema:
+      timestamp: "timestamp"
+      entity:
+        component: "container_name"
+      message: "message"
+      level: null
+      template: null
+      trace_id: null
+
+  traces:
+    available: false
+    file_pattern: null
+    format: null
+    description: "No trace files were observed in the ss dataset."
+    columns: []
+    schema:
+      trace_id: null
+      span_id: null
+      parent_span_id: null
+      timestamp: null
+      duration: null
+      entity:
+        component: null
+      operation: null
+      status: null
+
+extra_sources:
+  query_index:
+    available: true
+    file_pattern: "query.csv"
+    format: "csv"
+    description: >
+      Top-level query input index. Only the header and line count were inspected:
+      columns are query_index, incident, and instruction, with 90 query rows.
+      It is not telemetry and should not be used as root-cause evidence.
+    access_policy: "metadata_only"
+    columns:
+      - "query_index"
+      - "incident"
+      - "instruction"
+    schema:
+      query_id: "query_index"
+      incident_id: "incident"
+      instruction: "instruction"
+
+stats:
+  num_cases: 90
+  num_query_rows: 90
+  num_entities:
+    component: 16
+  num_metrics: 86
+  num_metric_files: 90
+  num_log_files: 90
+  metric_keys_per_case:
+    min: 74
+    max: 82
+
+possible_root_cause_components:
+  - "carts"
+  - "carts-db"
+  - "catalogue"
+  - "catalogue-db"
+  - "front-end"
+  - "istio-init"
+  - "orders"
+  - "orders-db"
+  - "payment"
+  - "queue-master"
+  - "rabbitmq"
+  - "rabbitmq-exporter"
+  - "session-db"
+  - "shipping"
+  - "user"
+  - "user-db"
+
+possible_root_cause_reasons:
+  - "cpu"
+  - "delay"
+  - "disk"
+  - "loss"
+  - "mem"
+  - "socket"
+
+domain_context:
+  scenario: "e-commerce"
+  architecture: "microservice"
+  topology_description: >
+    Sock Shop microservice benchmark. Observed components include front-end,
+    carts, catalogue, orders, payment, queue-master, rabbitmq, shipping, user,
+    and backing stores such as carts-db, catalogue-db, orders-db, session-db,
+    and user-db. Use direct resource metrics first, then latency/error/log
+    symptoms to separate primary faults from propagation.
+  characteristics:
+    - "Case-based incident layout with one isolated directory per incident."
+    - "Metrics are JSON dict-of-series, not CSV long format."
+    - "Logs are large CSV files and should be read with usecols and chunks for time windows."
+    - "The benchmark output convention uses UTC+8 display time."
+
+notes: >
+  Raw telemetry timestamps are Unix seconds. Convert requested human-readable
+  times as Asia/Shanghai/UTC+8 unless the user provides explicit Unix seconds.
+  Root-cause output reasons must use the normalized labels cpu, delay, disk,
+  loss, mem, or socket. Metric names should be split with rsplit("_", 1), because
+  component names contain hyphens. Some support components such as istio-init
+  and rabbitmq-exporter are observed in metrics but may be instrumentation or
+  helper runtime components; prefer primary application/datastore components
+  unless support-component metrics are the earliest direct evidence.
+
+quality:
+  known_missing_sources:
+    - "Distributed traces are absent; use metrics and logs only."
+  known_issues:
+    - "Metric availability varies by case: 74 to 82 metric keys per case, 86 unique keys globally."
+    - "Several error and diskio metrics appear only in subsets of incidents or have short series."
+    - "istio-init metrics were observed only in 2 incidents and have very short series."
+
+tool_hints:
+  anomaly_time_detection:
+    description: "Use metric series around the requested time window; metrics have 1s sampling."
+    parameters: {}
+  featurization:
+    description: "Treat zero-baseline error, latency, diskio, socket, CPU, and memory jumps as high-signal."
+    parameters: {}
+  rank_candidates:
+    description: "Rank by early direct metric change on a component, then corroborate with logs and downstream latency/error."
+    parameters: {}

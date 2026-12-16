@@ -1,0 +1,19 @@
+benchmark,variant,a1_mean_pct,aggregation,summary_level
+OpenRCA,full,49.89,mean across four backbones,reported_benchmark_mean_across_backbones
+OpenRCA,positive-only,40.57,mean across four backbones,reported_benchmark_mean_across_backbones
+OpenRCA,no SKEL,43.89,mean across four backbones,reported_benchmark_mean_across_backbones
+OpenRCA,no OP,39.1,mean across four backbones,reported_benchmark_mean_across_backbones
+OpenRCA,no RULE,38.24,mean across four backbones,reported_benchmark_mean_across_backbones
+OpenRCA,no TOOL,44.37,mean across four backbones,reported_benchmark_mean_across_backbones
+OpenRCA,no-evolve,37.17,mean across four backbones,reported_benchmark_mean_across_backbones
+OpenRCA,Raw-history,39.46,mean across four backbones,reported_benchmark_mean_across_backbones
+OpenRCA,ExpeL-RCA,40.14,mean across four backbones,reported_benchmark_mean_across_backbones
+RCAEval,full,65.58,mean across four backbones,reported_benchmark_mean_across_backbones
+RCAEval,positive-only,57.32,mean across four backbones,reported_benchmark_mean_across_backbones
+RCAEval,no SKEL,59.92,mean across four backbones,reported_benchmark_mean_across_backbones
+RCAEval,no OP,54.15,mean across four backbones,reported_benchmark_mean_across_backbones
+RCAEval,no RULE,53.37,mean across four backbones,reported_benchmark_mean_across_backbones
+RCAEval,no TOOL,61.01,mean across four backbones,reported_benchmark_mean_across_backbones
+RCAEval,no-evolve,47.22,mean across four backbones,reported_benchmark_mean_across_backbones
+RCAEval,Raw-history,56.02,mean across four backbones,reported_benchmark_mean_across_backbones
+RCAEval,ExpeL-RCA,55.65,mean across four backbones,reported_benchmark_mean_across_backbones

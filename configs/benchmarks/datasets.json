@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-18",
+  "sources": {
+    "openrca": {
+      "repository": "https://github.com/microsoft/OpenRCA",
+      "download": "https://drive.google.com/drive/folders/1wGiEnu4OkWrjPxfx5ZTROnU37-5UDoPM",
+      "notes": "Use the dataset link in the official README if the Drive URL changes. No telemetry is bundled."
+    },
+    "rcaeval": {
+      "repository": "https://github.com/phamquiluan/RCAEval",
+      "download": "https://zenodo.org/records/14590730",
+      "doi": "https://doi.org/10.5281/zenodo.14590730",
+      "alternative": "https://huggingface.co/datasets/phamquiluan/RCAEval",
+      "notes": "This helper supports the legacy RE2 ZIP simple_metrics.csv and normalized JSON/CSV layouts. The newer Parquet mirror requires a separate adapter."
+    }
+  },
+  "datasets": {
+    "openrca-bank": {
+      "family": "openrca",
+      "root_hint": "Bank/telemetry",
+      "timezone": "Asia/Shanghai",
+      "source_units": {
+        "metrics": "s",
+        "logs": "s",
+        "traces": "ms"
+      },
+      "excluded_variants": [
+        "log_service_with_datetime",
+        "network_anomalies"
+      ],
+      "schema_template": "schemas/openrca-bank.json"
+    },
+    "openrca-telecom": {
+      "family": "openrca",
+      "root_hint": "Telecom/telemetry",
+      "timezone": "Asia/Shanghai",
+      "source_units": {
+        "metrics": "ms",
+        "traces": "ms"
+      },
+      "excluded_variants": [],
+      "schema_template": "schemas/openrca-telecom.json"
+    },
+    "openrca-market": {
+      "family": "openrca",
+      "root_hint": "Market (contains cloudbed-1 and/or cloudbed-2)",
+      "timezone": "Asia/Shanghai",
+      "source_units": {
+        "metrics": "s",
+        "logs": "s",
+        "traces": "ms"
+      },
+      "excluded_variants": [],
+      "schema_template": "schemas/openrca-market.json"
+    },
+    "rcaeval-ob": {
+      "family": "rcaeval",
+      "root_hint": "ob (normalized) or RE2-OB (legacy ZIP)",
+      "timezone": "Asia/Shanghai",
+      "source_units": {
+        "metrics": "s",
+        "logs": "s",
+        "traces": "ms"
+      },
+      "archive": "https://zenodo.org/records/14590730/files/RE2-OB.zip?download=1",
+      "archive_md5": "b9e23f8842c404b396ffd2becff15de4",
+      "excluded_variants": [],
+      "schema_template": "schemas/rcaeval-ob.json"
+    },
+    "rcaeval-ss": {
+      "family": "rcaeval",
+      "root_hint": "ss (normalized) or RE2-SS (legacy ZIP)",
+      "timezone": "Asia/Shanghai",
+      "source_units": {
+        "metrics": "s",
+        "logs": "s"
+      },
+      "archive": "https://zenodo.org/records/14590730/files/RE2-SS.zip?download=1",
+      "archive_md5": "bd747a8fc7c5be00c613e13fbf9dd74b",
+      "excluded_variants": [],
+      "schema_template": "schemas/rcaeval-ss.json"
+    },
+    "rcaeval-tt": {
+      "family": "rcaeval",
+      "root_hint": "tt (normalized) or RE2-TT (legacy ZIP)",
+      "timezone": "Asia/Shanghai",
+      "source_units": {
+        "metrics": "s",
+        "logs": "s",
+        "traces": "ms"
+      },
+      "archive": "https://zenodo.org/records/14590730/files/RE2-TT.zip?download=1",
+      "archive_md5": "a7fbcd1ada406067dcc50771ae398408",
+      "excluded_variants": [],
+      "schema_template": "schemas/rcaeval-tt.json"
+    }
+  }
+}

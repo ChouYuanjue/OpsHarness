@@ -1,0 +1,29 @@
+{
+  "source_sha256": {
+    "main exp multi run.md": "56cb1fd4eb02164ff3a685743c02395fd4fe7051827b3e85f579396d9235b29c",
+    "new baselines multi run.md": "b4bcd2430d17e7805c858507a52c3f9e517e0e9f228ef0fae77630a08903ba22"
+  },
+  "confirmation_date": "2026-11-09",
+  "evidence_type": "author_confirmed_experiment_protocol",
+  "actual_runs": true,
+  "setup_evolve_reset_each_run": true,
+  "cross_file_run_index_alignment_confirmed": true,
+  "matched_test_set_scorer_history_backbone_budget_confirmed": true,
+  "excluded_trailing_column_policy": "Use only the 18 named metric columns; do not assign a metric to the blank-header trailing arrays. The old-file trailing column was previously confirmed redundant.",
+  "within_run_system_index_alignment_confirmed": true,
+  "matched_controls": {
+    "test_set": true,
+    "scoring_script": true,
+    "training_and_history_data": true,
+    "backbone_version": true,
+    "inference_budget": true
+  },
+  "primary_analysis": "paired_run_id_t_ci_and_two_sided_t_test_with_holm",
+  "secondary_design_sensitivity": "Welch under an alternative independent-groups assumption; not the primary inference",
+  "data_correction_date": "2026-11-09",
+  "original_record_sha256": {
+    "main exp multi run.md": "e34ce68b9afe2a2249fe366da8847a497eec63b962723a4033cc93ebc919d3cf",
+    "new baselines multi run.md": "dcb7acc8f029e452a04b2ef6e40fdf8881124345570fc37f2ecc3a8ebadd5c07"
+  },
+  "packaging_note": "Input SHA256 binds the anonymous normalized export; original_record_sha256 identifies the unchanged author record. Numeric named arrays are unchanged."
+}

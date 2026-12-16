@@ -1,0 +1,115 @@
+{
+  "dataset_name": "rcabench-anonymized",
+  "schema": {
+    "timestamp_col": "time",
+    "component_col": "service_name",
+    "metric_name_col": "metric",
+    "metric_value_col": "value"
+  },
+  "source_schemas": {
+    "metrics": {
+      "metrics": {
+        "file_pattern": "Incident-*/metrics.parquet",
+        "layout": "long",
+        "timestamp_col": "time",
+        "component_col": "service_name",
+        "metric_name_col": "metric",
+        "metric_value_col": "value",
+        "timestamp_unit": "timestamp[ns, tz=UTC]",
+        "entity_columns": {
+          "pod": "attr.k8s.pod.name",
+          "node": "attr.k8s.node.name",
+          "namespace": "attr.k8s.namespace.name",
+          "container": "attr.k8s.container.name",
+          "source_workload": "attr.source_workload",
+          "destination_workload": "attr.destination_workload"
+        }
+      },
+      "metrics_sum": {
+        "file_pattern": "Incident-*/metrics_sum.parquet",
+        "layout": "long",
+        "timestamp_col": "time",
+        "component_col": "service_name",
+        "metric_name_col": "metric",
+        "metric_value_col": "value",
+        "timestamp_unit": "timestamp[ns, tz=UTC]",
+        "entity_columns": {
+          "pod": "attr.k8s.pod.name",
+          "node": "attr.k8s.node.name",
+          "namespace": "attr.k8s.namespace.name",
+          "container": "attr.k8s.container.name",
+          "source": "attr.source",
+          "destination": "attr.destination",
+          "source_workload": "attr.source_workload",
+          "destination_workload": "attr.destination_workload"
+        }
+      },
+      "metrics_histogram": {
+        "file_pattern": "Incident-*/metrics_histogram.parquet",
+        "layout": "histogram",
+        "timestamp_col": "time",
+        "component_col": "service_name",
+        "metric_name_col": "metric",
+        "metric_value_cols": [
+          "count",
+          "sum",
+          "min",
+          "max"
+        ],
+        "timestamp_unit": "timestamp[ns, tz=UTC]",
+        "entity_columns": {
+          "pod": "attr.k8s.pod.name",
+          "namespace": "attr.k8s.namespace.name",
+          "source": "attr.source",
+          "destination": "attr.destination",
+          "k8s_service": "attr.k8s.service.name"
+        }
+      }
+    },
+    "logs": {
+      "logs": {
+        "file_pattern": "Incident-*/logs.parquet",
+        "timestamp_col": "time",
+        "component_col": "service_name",
+        "level_col": "level",
+        "message_col": "message",
+        "trace_id_col": "trace_id",
+        "span_id_col": "span_id",
+        "timestamp_unit": "timestamp[ns, tz=UTC]"
+      }
+    },
+    "traces": {
+      "traces": {
+        "file_pattern": "Incident-*/traces.parquet",
+        "timestamp_col": "time",
+        "component_col": "service_name",
+        "trace_id_col": "trace_id",
+        "span_id_col": "span_id",
+        "parent_span_id_col": "parent_span_id",
+        "operation_col": "span_name",
+        "duration_col": "duration",
+        "status_col": "attr.status_code",
+        "http_method_col": "attr.http.request.method",
+        "http_status_col": "attr.http.response.status_code",
+        "timestamp_unit": "timestamp[ns, tz=UTC]",
+        "duration_unit": "nanoseconds"
+      }
+    },
+    "case_metadata": {
+      "env_json": {
+        "file_pattern": "Incident-*/env.json",
+        "case_id_col": "INCIDENT_ID",
+        "start_col": "START",
+        "end_col": "END",
+        "timezone_col": "TIMEZONE",
+        "timestamp_unit": "unix_seconds"
+      },
+      "query_csv": {
+        "file_pattern": "query.csv",
+        "case_id_col": "incident",
+        "instruction_col": "instruction"
+      }
+    }
+  },
+  "tool_parameters": {}
+}

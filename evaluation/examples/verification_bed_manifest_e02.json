@@ -1,0 +1,178 @@
+{
+  "schema_version": 2,
+  "kind": "opsharness.verification_bed-selection",
+  "provenance": "generated_selection_not_a_historical_experiment_record",
+  "algorithm": "sha256-family-then-resolution-time-round-robin-v2",
+  "parameters": {
+    "dataset": "SYNTHETIC",
+    "system": "demo",
+    "evolution_id": "e02",
+    "cutoff": "2026-01-02T00:00:00Z",
+    "seed": 2026,
+    "size": 10,
+    "time_bins": 3,
+    "source_incident_ids": [
+      "demo-20",
+      "demo-21",
+      "demo-22",
+      "demo-23"
+    ],
+    "excluded_families": [
+      "DELAY",
+      "LOSS"
+    ],
+    "evaluation_test_incident_ids": [
+      "heldout-00",
+      "heldout-01",
+      "heldout-02",
+      "heldout-03",
+      "heldout-04",
+      "heldout-05"
+    ],
+    "evaluation_test_query_keys": [
+      [
+        "SYNTHETIC",
+        "demo",
+        "heldout-00",
+        "query-heldout-00"
+      ],
+      [
+        "SYNTHETIC",
+        "demo",
+        "heldout-01",
+        "query-heldout-01"
+      ],
+      [
+        "SYNTHETIC",
+        "demo",
+        "heldout-02",
+        "query-heldout-02"
+      ],
+      [
+        "SYNTHETIC",
+        "demo",
+        "heldout-03",
+        "query-heldout-03"
+      ],
+      [
+        "SYNTHETIC",
+        "demo",
+        "heldout-04",
+        "query-heldout-04"
+      ],
+      [
+        "SYNTHETIC",
+        "demo",
+        "heldout-05",
+        "query-heldout-05"
+      ]
+    ]
+  },
+  "catalog_sha256": "69a7010fc2eaba2e2ce9aef98438bb0641ae02027d3e6d3c9ae0f2273dde3136",
+  "request_sha256": "ef1ec8c44ac95e90ddc2885263c8af69ba9f72542160302c5ea5f9d9f08cd412",
+  "eligible_incident_count": 20,
+  "selected_incident_count": 10,
+  "members": [
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-15",
+      "query_id": "query-15",
+      "start": "2026-01-01T15:00:00Z",
+      "end": "2026-01-01T15:10:00Z",
+      "resolved_at": "2026-01-01T15:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T15:00:00+00:00 and 2026-01-01T15:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-09",
+      "query_id": "query-9",
+      "start": "2026-01-01T09:00:00Z",
+      "end": "2026-01-01T09:10:00Z",
+      "resolved_at": "2026-01-01T09:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T09:00:00+00:00 and 2026-01-01T09:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-12",
+      "query_id": "query-12",
+      "start": "2026-01-01T12:00:00Z",
+      "end": "2026-01-01T12:10:00Z",
+      "resolved_at": "2026-01-01T12:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T12:00:00+00:00 and 2026-01-01T12:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-10",
+      "query_id": "query-10",
+      "start": "2026-01-01T10:00:00Z",
+      "end": "2026-01-01T10:10:00Z",
+      "resolved_at": "2026-01-01T10:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T10:00:00+00:00 and 2026-01-01T10:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-07",
+      "query_id": "query-7",
+      "start": "2026-01-01T07:00:00Z",
+      "end": "2026-01-01T07:10:00Z",
+      "resolved_at": "2026-01-01T07:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T07:00:00+00:00 and 2026-01-01T07:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-01",
+      "query_id": "query-1",
+      "start": "2026-01-01T01:00:00Z",
+      "end": "2026-01-01T01:10:00Z",
+      "resolved_at": "2026-01-01T01:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T01:00:00+00:00 and 2026-01-01T01:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-16",
+      "query_id": "query-16",
+      "start": "2026-01-01T16:00:00Z",
+      "end": "2026-01-01T16:10:00Z",
+      "resolved_at": "2026-01-01T16:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T16:00:00+00:00 and 2026-01-01T16:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-14",
+      "query_id": "query-14",
+      "start": "2026-01-01T14:00:00Z",
+      "end": "2026-01-01T14:10:00Z",
+      "resolved_at": "2026-01-01T14:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T14:00:00+00:00 and 2026-01-01T14:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-03",
+      "query_id": "query-3",
+      "start": "2026-01-01T03:00:00Z",
+      "end": "2026-01-01T03:10:00Z",
+      "resolved_at": "2026-01-01T03:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T03:00:00+00:00 and 2026-01-01T03:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "demo-13",
+      "query_id": "query-13",
+      "start": "2026-01-01T13:00:00Z",
+      "end": "2026-01-01T13:10:00Z",
+      "resolved_at": "2026-01-01T13:30:00Z",
+      "task": "Investigate elevated latency between 2026-01-01T13:00:00+00:00 and 2026-01-01T13:10:00+00:00."
+    }
+  ],
+  "truth_policy": "No labels, family/template annotations, predictions, or baselines in members; task text must be reviewed for answer leakage."
+}

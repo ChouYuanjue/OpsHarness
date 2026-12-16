@@ -1,0 +1,30 @@
+{
+  "name": "ops-harness",
+  "version": "0.3.0",
+  "description": "Diagnose microservice incidents from telemetry and improve the harness with verified feedback.",
+  "license": "MIT",
+  "keywords": [
+    "rca",
+    "root-cause-analysis",
+    "observability",
+    "aiops",
+    "diagnosis"
+  ],
+  "skills": "./skills/",
+  "hooks": "./.codex/hooks.json",
+  "interface": {
+    "displayName": "OpsHarness",
+    "shortDescription": "Adapt any observability dataset, then diagnose root causes with staged tools + knowledge",
+    "longDescription": "Bind telemetry schemas, investigate incident windows with reusable algorithm cards, inspect agent trajectories and score confirmed diagnoses. Test changes on historical incidents before promoting them.",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Set up OpsHarness for my telemetry dataset.",
+      "Diagnose the root cause for 2021-03-04 18:00 to 18:30, service latency spike."
+    ]
+  }
+}

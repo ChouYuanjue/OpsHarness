@@ -1,0 +1,4 @@
+metric,reported,recomputed,reported_minus_recomputed,unit
+tokens,373800.0,373776.85950413224,23.140495867768596,tokens / accounting unit
+seconds,397.3,397.32495867768597,-0.024958677685950413,amortized sum of stage seconds / accounting unit
+usd,0.7552,0.755175,2.5e-05,settled USD / accounting unit

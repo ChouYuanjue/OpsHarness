@@ -1,0 +1,55 @@
+{
+  "dataset_name": "rcaeval-ob",
+  "schema": {
+    "timestamp_col": "timestamp",
+    "component_col": "cmdb_id",
+    "metric_name_col": "kpi_name",
+    "metric_value_col": "value"
+  },
+  "source_schemas": {
+    "metrics": {
+      "file_pattern": "RCAEval-Incident-*/metrics.json",
+      "format": "json",
+      "layout": "json_metric_series_dict",
+      "raw_metric_name": "JSON object key",
+      "raw_timestamp": "series item index 0",
+      "raw_value": "series item index 1",
+      "component_parse": "component is the metric key prefix before the final underscore",
+      "normalized_columns": [
+        "timestamp",
+        "cmdb_id",
+        "kpi_name",
+        "value"
+      ],
+      "timestamp_unit": "s"
+    },
+    "logs": {
+      "file_pattern": "RCAEval-Incident-*/logs.csv",
+      "format": "csv",
+      "timestamp_col": "timestamp",
+      "component_col": "container_name",
+      "message_col": "message",
+      "timestamp_unit": "s"
+    },
+    "traces": {
+      "file_pattern": "RCAEval-Incident-*/traces.csv",
+      "format": "csv",
+      "trace_id_col": "traceID",
+      "span_id_col": "spanID",
+      "parent_span_id_col": "parentSpanID",
+      "timestamp_col": "startTimeMillis",
+      "high_resolution_timestamp_col": "startTime",
+      "duration_col": "duration",
+      "component_col": "serviceName",
+      "operation_col": "operationName",
+      "method_col": "methodName",
+      "status_col": "statusCode",
+      "timestamp_unit": "ms",
+      "duration_unit": "us",
+      "component_normalization": {
+        "frontendservice": "frontend"
+      }
+    }
+  },
+  "tool_parameters": {}
+}

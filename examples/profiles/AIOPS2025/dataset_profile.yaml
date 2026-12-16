@@ -1,0 +1,530 @@
+# 脱敏示例：使用前请按本机目录更新 dataset.path 与 external_knowledge_paths。
+# OpsHarness Dataset Profile - AIOPS2025
+
+dataset:
+  name: "AIOPS2025"
+  path: "/path/to/datasets/AIOPS2025/dataset"
+  organization: "time_series"
+  format: "parquet"
+  description: >
+    AIOPS2025 time-series RCA dataset for a Kubernetes microservice system.
+    Telemetry is partitioned by Asia/Shanghai local date. Each date directory
+    contains metric-parquet, log-parquet, and trace-parquet subdirectories.
+    input.json contains 400 UTC incident-window prompts and no root-cause labels.
+  external_knowledge_paths:
+    - "/path/to/knowledge/AIOPS2025.md"
+
+time:
+  timezone: "Asia/Shanghai"
+  timestamp_unit: "mixed"
+  time_range:
+    - "2025-06-06 00:00:00+08:00"
+    - "2025-06-29 23:59:59+08:00"
+  source_units:
+    input_json: "iso8601 UTC"
+    metrics_time: "iso8601 UTC string"
+    metrics_time_beijing: "timestamp[us], local Asia/Shanghai wall time"
+    logs_timestamp: "iso8601 UTC string"
+    logs_time_beijing: "timestamp[us], local Asia/Shanghai wall time"
+    traces_startTime: "unix epoch microseconds UTC"
+    traces_startTimeMillis: "unix epoch milliseconds UTC"
+    traces_time_beijing: "timestamp[us], local Asia/Shanghai wall time"
+  date_partitions:
+    - "2025-06-06"
+    - "2025-06-07"
+    - "2025-06-08"
+    - "2025-06-09"
+    - "2025-06-10"
+    - "2025-06-11"
+    - "2025-06-12"
+    - "2025-06-13"
+    - "2025-06-14"
+    - "2025-06-17"
+    - "2025-06-18"
+    - "2025-06-19"
+    - "2025-06-20"
+    - "2025-06-21"
+    - "2025-06-24"
+    - "2025-06-27"
+    - "2025-06-28"
+    - "2025-06-29"
+
+entities:
+  description: >
+    The observed system is the Hipster Shop / Online Boutique style
+    microservice application running on Kubernetes, with service, pod, node,
+    namespace, and TiDB-related infrastructure entities. Metric entity identity
+    is normally in obj_name; APM metrics also include object_id/object_type.
+    Logs identify pod_name and node_name. Traces identify process.serviceName,
+    parent/child service names, pod names, and node names. The node list below
+    is partial because this setup environment lacks a parquet data-page reader;
+    diagnosis should derive full node values from obj_name/node_name when a
+    parquet reader is available.
+  types:
+    service:
+      description: "Application service name from APM metrics and traces."
+      id_col: "obj_name"
+      values:
+        - "adservice"
+        - "cartservice"
+        - "checkoutservice"
+        - "currencyservice"
+        - "emailservice"
+        - "frontend"
+        - "paymentservice"
+        - "productcatalogservice"
+        - "recommendationservice"
+        - "redis-cart"
+        - "shippingservice"
+    pod:
+      description: "Kubernetes pod name from APM metrics, pod metrics, logs, and traces."
+      id_col: "obj_name"
+      values:
+        - "adservice-0"
+        - "adservice-1"
+        - "adservice-2"
+        - "cartservice-0"
+        - "cartservice-1"
+        - "cartservice-2"
+        - "checkoutservice-0"
+        - "checkoutservice-1"
+        - "checkoutservice-2"
+        - "currencyservice-0"
+        - "currencyservice-1"
+        - "currencyservice-2"
+        - "emailservice-0"
+        - "emailservice-1"
+        - "emailservice-2"
+        - "frontend-0"
+        - "frontend-1"
+        - "frontend-2"
+        - "paymentservice-0"
+        - "paymentservice-1"
+        - "paymentservice-2"
+        - "productcatalogservice-0"
+        - "productcatalogservice-1"
+        - "productcatalogservice-2"
+        - "recommendationservice-0"
+        - "recommendationservice-1"
+        - "recommendationservice-2"
+        - "redis-cart-0"
+        - "shippingservice-0"
+        - "shippingservice-1"
+        - "shippingservice-2"
+    namespace:
+      description: "Kubernetes namespace-level APM metric target."
+      id_col: "obj_name"
+      values:
+        - "hipstershop"
+        - "pod_ns_hipstershop"
+    node:
+      description: "Kubernetes node or host visible in node metrics/logs; partial inventory."
+      id_col: "obj_name"
+      values:
+        - "aiops-k8s-01"
+        - "aiops-k8s-04"
+        - "master3"
+    tidb_component:
+      description: "TiDB infrastructure component family inferred from metric names."
+      id_col: "obj_name"
+      values:
+        - "tidb-pd"
+        - "tidb-tidb"
+        - "tidb-tikv"
+
+sources:
+  metrics:
+    available: true
+    file_pattern: "*/metric-parquet/**/*.parquet"
+    format: "parquet"
+    description: >
+      Long-format metric data. All metric variants expose time/time_beijing,
+      kpi_name, kpi_value, and obj_name. Infra files under infra/{node,pod,tidb}
+      are daily files grouped by metric family. APM files under apm/{service,pod}
+      are daily files grouped by entity and contain multiple kpi_name values.
+      All parquet files are SNAPPY compressed.
+    columns:
+      - "time"
+      - "cf"
+      - "device"
+      - "instance"
+      - "kpi_key"
+      - "kpi_name"
+      - "kubernetes_node"
+      - "mountpoint"
+      - "namespace"
+      - "object_id"
+      - "object_type"
+      - "pod"
+      - "sql_type"
+      - "type"
+      - "time_beijing"
+      - "kpi_value"
+      - "obj_name"
+    schema:
+      timestamp: "time_beijing"
+      entity:
+        service: "obj_name"
+        pod: "obj_name"
+        namespace: "obj_name"
+        node: "obj_name"
+        tidb_component: "obj_name"
+      metric_name: "kpi_name"
+      metric_value: "kpi_value"
+    sampling_interval: "about 60s for most sampled metric files"
+    layout_variants:
+      infra_metrics:
+        file_pattern: "*/metric-parquet/infra/{node,pod,tidb}/*.parquet"
+        layout: "long"
+        timestamp_col: "time_beijing"
+        utc_time_col: "time"
+        component_col: "obj_name"
+        metric_name_col: "kpi_name"
+        metric_value_col: "kpi_value"
+        entity_hint_cols:
+          - "kubernetes_node"
+          - "namespace"
+          - "pod"
+          - "object_type"
+      apm_service_metrics:
+        file_pattern: "*/metric-parquet/apm/service/*.parquet"
+        layout: "long"
+        timestamp_col: "time_beijing"
+        utc_time_col: "time"
+        component_col: "obj_name"
+        object_id_col: "object_id"
+        object_type_col: "object_type"
+        metric_name_col: "kpi_name"
+        metric_value_col: "kpi_value"
+      apm_pod_metrics:
+        file_pattern: "*/metric-parquet/apm/pod/*.parquet"
+        layout: "long"
+        timestamp_col: "time_beijing"
+        utc_time_col: "time"
+        component_col: "obj_name"
+        object_id_col: "object_id"
+        object_type_col: "object_type"
+        metric_name_col: "kpi_name"
+        metric_value_col: "kpi_value"
+      apm_namespace_metrics:
+        file_pattern: "*/metric-parquet/apm/pod_ns_*.parquet"
+        layout: "long"
+        timestamp_col: "time_beijing"
+        utc_time_col: "time"
+        component_col: "obj_name"
+        metric_name_col: "kpi_name"
+        metric_value_col: "kpi_value"
+    categories:
+      infra_node:
+        - "node_cpu_usage_rate"
+        - "node_disk_read_bytes_total"
+        - "node_disk_read_time_seconds_total"
+        - "node_disk_write_time_seconds_total"
+        - "node_disk_written_bytes_total"
+        - "node_filesystem_free_bytes"
+        - "node_filesystem_size_bytes"
+        - "node_filesystem_usage_rate"
+        - "node_memory_MemAvailable_bytes"
+        - "node_memory_MemTotal_bytes"
+        - "node_memory_usage_rate"
+        - "node_network_receive_bytes_total"
+        - "node_network_receive_packets_total"
+        - "node_network_transmit_bytes_total"
+        - "node_network_transmit_packets_total"
+        - "node_sockstat_TCP_inuse"
+      infra_pod:
+        - "pod_cpu_usage"
+        - "pod_fs_reads_bytes"
+        - "pod_fs_writes_bytes"
+        - "pod_memory_working_set_bytes"
+        - "pod_network_receive_bytes"
+        - "pod_network_receive_packets"
+        - "pod_network_transmit_bytes"
+        - "pod_network_transmit_packets"
+        - "pod_processes"
+      infra_tidb:
+        - "pd_abnormal_region_count"
+        - "pd_cpu_usage"
+        - "pd_leader_count"
+        - "pd_leader_primary"
+        - "pd_learner_count"
+        - "pd_memory_usage"
+        - "pd_region_count"
+        - "pd_region_health"
+        - "pd_storage_capacity"
+        - "pd_storage_size"
+        - "pd_storage_used_ratio"
+        - "pd_store_down_count"
+        - "pd_store_low_space_count"
+        - "pd_store_slow_count"
+        - "pd_store_unhealth_count"
+        - "pd_store_up_count"
+        - "pd_witness_count"
+        - "tidb_block_cache_size"
+        - "tidb_connection_count"
+        - "tidb_cpu_usage"
+        - "tidb_duration_95th"
+        - "tidb_duration_99th"
+        - "tidb_duration_avg"
+        - "tidb_failed_query_ops"
+        - "tidb_memory_usage"
+        - "tidb_qps"
+        - "tidb_server_is_up"
+        - "tidb_slow_query"
+        - "tidb_top_sql_cpu"
+        - "tidb_transaction_retry"
+        - "tidb_uptime"
+        - "tikv_available_size"
+        - "tikv_capacity_size"
+        - "tikv_cpu_usage"
+        - "tikv_grpc_qps"
+        - "tikv_io_util"
+        - "tikv_memory_usage"
+        - "tikv_qps"
+        - "tikv_raft_apply_wait"
+        - "tikv_raft_propose_wait"
+        - "tikv_read_mbps"
+        - "tikv_region_pending"
+        - "tikv_rocksdb_write_stall"
+        - "tikv_server_is_up"
+        - "tikv_snapshot_apply_count"
+        - "tikv_store_size"
+        - "tikv_threadpool_readpool_cpu"
+        - "tikv_write_wal_mbps"
+      apm_visible:
+        - "request"
+        - "client_error"
+        - "error"
+
+  logs:
+    available: true
+    file_pattern: "*/log-parquet/log_filebeat-server_YYYY-MM-DD_HH-00-00.parquet"
+    format: "parquet"
+    description: >
+      Hourly Filebeat log parquet files. Use only the hour files overlapping the
+      diagnosis window. The message column contains raw application log text.
+      @timestamp is UTC; time_beijing is local Asia/Shanghai timestamp[us].
+    columns:
+      - "k8_namespace"
+      - "@timestamp"
+      - "agent_name"
+      - "k8_pod"
+      - "message"
+      - "k8_node_name"
+      - "time_beijing"
+      - "pod_name"
+      - "node_name"
+    schema:
+      timestamp: "time_beijing"
+      entity:
+        namespace: "k8_namespace"
+        pod: "pod_name"
+        node: "node_name"
+      message: "message"
+      level: null
+      template: null
+      trace_id: null
+
+  traces:
+    available: true
+    file_pattern: "*/trace-parquet/trace_jaeger-span_YYYY-MM-DD_HH-00-00.parquet"
+    format: "parquet"
+    description: >
+      Hourly Jaeger span parquet files. Use only the hour files overlapping the
+      diagnosis window. startTime/startTimeMillis are UTC epoch values, while
+      time_beijing is local Asia/Shanghai timestamp[us]. The p_* columns
+      describe the emitting/parent side and c_* columns describe the child side
+      when present.
+    columns:
+      - "traceID"
+      - "spanID"
+      - "flags"
+      - "operationName"
+      - "references"
+      - "startTime"
+      - "startTimeMillis"
+      - "duration"
+      - "tags"
+      - "logs"
+      - "process"
+      - "time_beijing"
+      - "parent_spanid"
+      - "p_svc_name"
+      - "p_pod_name"
+      - "p_node_name"
+      - "c_svc_name"
+      - "c_pod_name"
+      - "c_node_name"
+      - "status_code"
+      - "status_text"
+    schema:
+      trace_id: "traceID"
+      span_id: "spanID"
+      parent_span_id: "parent_spanid"
+      timestamp: "time_beijing"
+      duration: "duration"
+      entity:
+        service: "p_svc_name"
+        pod: "p_pod_name"
+        node: "p_node_name"
+      operation: "operationName"
+      status: "status_code"
+
+extra_sources:
+  input_prompts:
+    available: true
+    file_pattern: "input.json"
+    format: "json"
+    description: >
+      List of 400 diagnosis prompts. Each object has uuid and Anomaly Description.
+      The anomaly description contains a UTC incident time window but no label.
+    access_policy: "normal"
+    columns:
+      - "uuid"
+      - "Anomaly Description"
+    schema:
+      case_id: "uuid"
+      prompt: "Anomaly Description"
+      time_window: "embedded iso8601 UTC interval in Anomaly Description"
+
+stats:
+  num_cases: 400
+  num_date_partitions: 18
+  num_entities:
+    service: 11
+    pod: 31
+    namespace: 2
+    node_partial: 3
+    tidb_component: 3
+  num_metrics:
+    file_level_metric_series: 116
+    infra_node: 16
+    infra_pod: 9
+    infra_tidb: 48
+    apm_entities_with_internal_kpi_name: 43
+    apm_kpi_names_visible_without_reader: 3
+  files:
+    metric_parquet: 2032
+    log_parquet: 410
+    trace_parquet: 390
+  rows_from_parquet_footer:
+    metrics: 28641567
+    logs: 128481689
+    traces: 121996403
+
+possible_root_cause_components:
+  - "adservice"
+  - "cartservice"
+  - "checkoutservice"
+  - "currencyservice"
+  - "emailservice"
+  - "frontend"
+  - "paymentservice"
+  - "productcatalogservice"
+  - "recommendationservice"
+  - "redis-cart"
+  - "shippingservice"
+  - "adservice-0"
+  - "adservice-1"
+  - "adservice-2"
+  - "cartservice-0"
+  - "cartservice-1"
+  - "cartservice-2"
+  - "checkoutservice-0"
+  - "checkoutservice-1"
+  - "checkoutservice-2"
+  - "currencyservice-0"
+  - "currencyservice-1"
+  - "currencyservice-2"
+  - "emailservice-0"
+  - "emailservice-1"
+  - "emailservice-2"
+  - "frontend-0"
+  - "frontend-1"
+  - "frontend-2"
+  - "paymentservice-0"
+  - "paymentservice-1"
+  - "paymentservice-2"
+  - "productcatalogservice-0"
+  - "productcatalogservice-1"
+  - "productcatalogservice-2"
+  - "recommendationservice-0"
+  - "recommendationservice-1"
+  - "recommendationservice-2"
+  - "redis-cart-0"
+  - "shippingservice-0"
+  - "shippingservice-1"
+  - "shippingservice-2"
+  - "aiops-k8s-01"
+  - "aiops-k8s-04"
+  - "master3"
+  - "tidb-pd"
+  - "tidb-tidb"
+  - "tidb-tikv"
+
+possible_root_cause_reasons:
+  - "code error"
+  - "cpu stress"
+  - "dns error"
+  - "io fault"
+  - "jvm cpu"
+  - "jvm exception"
+  - "jvm gc"
+  - "jvm latency"
+  - "memory stress"
+  - "network corrupt"
+  - "network delay"
+  - "network loss"
+  - "node cpu stress"
+  - "node disk fill"
+  - "node memory stress"
+  - "pod failure"
+  - "pod kill"
+  - "target port misconfig"
+
+domain_context:
+  scenario: "e-commerce microservices"
+  architecture: "Kubernetes microservices with Jaeger traces, Filebeat logs, and TiDB infrastructure metrics"
+  topology_description: >
+    Hipster Shop style request flow. frontend is the main ingress service and
+    calls catalog, cart, checkout, currency, recommendation, ad, shipping,
+    payment, and email-related services. redis-cart is stateful cart storage.
+    TiDB metrics are present as shared infrastructure signals and should be
+    treated separately from application service/pod root causes.
+  characteristics:
+    - "Telemetry is partitioned by Asia/Shanghai local calendar date."
+    - "Incident prompts are UTC and should be converted to Asia/Shanghai for time_beijing filtering."
+    - "Metrics, logs, and traces are all parquet with SNAPPY compression."
+    - "Logs and traces are hourly files; metrics are daily files."
+    - "Trace spans expose both parent-side p_* and child-side c_* service/pod/node columns."
+
+notes: >
+  To diagnose an input.json case, parse the UTC window from Anomaly Description,
+  convert it to Asia/Shanghai, then select only overlapping date/hour partitions.
+  Metrics can be selected by local date directories and filtered on time_beijing.
+  Logs and traces should be selected by local date plus hour file name before
+  filtering on time_beijing. This setup environment did not have pyarrow,
+  fastparquet, duckdb, polars, or parquet-tools installed, and package
+  installation was rejected by policy; schema and row counts were verified from
+  parquet footers, but actual sample rows and complete unique values inside
+  SNAPPY data pages were not materialized.
+
+quality:
+  known_missing_sources:
+    - "No label/ground-truth file was identified under the provided dataset root during setup."
+    - "Calendar dates 2025-06-15, 2025-06-16, 2025-06-22, 2025-06-23, 2025-06-25, and 2025-06-26 are absent from the date-partition sequence."
+    - "Some hourly log/trace partitions are missing on 2025-06-08, 2025-06-09, 2025-06-10, 2025-06-12, 2025-06-13, 2025-06-14, 2025-06-17, 2025-06-18, and 2025-06-19."
+  known_issues:
+    - "Full node inventory and full APM kpi_name inventory require a parquet reader with SNAPPY support."
+    - "String scans surfaced ambiguous master16/master36 node-like tokens; treat aiops-k8s-* and obj_name/node_name values from decoded data as canonical."
+
+tool_hints:
+  anomaly_time_detection:
+    description: "Use UTC input windows converted to Asia/Shanghai and compare pre/post metric shifts around the incident start."
+    parameters: {}
+  featurization:
+    description: "Use robust metric shifts on kpi_value grouped by obj_name and kpi_name; cross-check logs and traces in the same local window."
+    parameters: {}
+  rank_candidates:
+    description: "Prefer candidates with early metric shifts, matching log errors, and trace latency/error impact."
+    parameters: {}

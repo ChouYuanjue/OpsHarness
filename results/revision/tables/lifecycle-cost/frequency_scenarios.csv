@@ -1,0 +1,10 @@
+evolution_executions_per_unit,verification_executions_per_unit,tokens_per_unit,amortized_stage_seconds_per_unit,observed_frequency_setting,status
+0.05,0.06,243276.85950413224,362.86495867768593,False,analytical accounting scenario; performance and actual feasibility unmeasured
+0.05,0.12,336276.85950413224,388.1249586776859,False,analytical accounting scenario; performance and actual feasibility unmeasured
+0.05,0.24,522276.85950413224,438.64495867768596,False,analytical accounting scenario; performance and actual feasibility unmeasured
+0.1,0.06,280776.85950413224,372.0649586776859,False,analytical accounting scenario; performance and actual feasibility unmeasured
+0.1,0.12,373776.85950413224,397.32495867768597,True,observed-frequency accounting reconstruction from reported actual aggregates
+0.1,0.24,559776.8595041322,447.84495867768595,False,analytical accounting scenario; performance and actual feasibility unmeasured
+0.2,0.06,355776.85950413224,390.46495867768596,False,analytical accounting scenario; performance and actual feasibility unmeasured
+0.2,0.12,448776.85950413224,415.72495867768595,False,analytical accounting scenario; performance and actual feasibility unmeasured
+0.2,0.24,634776.8595041322,466.24495867768593,False,analytical accounting scenario; performance and actual feasibility unmeasured

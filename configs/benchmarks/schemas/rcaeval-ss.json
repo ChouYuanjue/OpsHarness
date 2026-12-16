@@ -1,0 +1,36 @@
+{
+  "dataset_name": "rcaeval-ss",
+  "schema": {
+    "timestamp_col": "series[0]",
+    "component_col": "metric_key.rsplit('_', 1)[0]",
+    "metric_name_col": "metric_key",
+    "metric_value_col": "series[1]"
+  },
+  "source_schemas": {
+    "metrics": {
+      "metrics_json": {
+        "file_pattern": "RCAEval-Incident-*/metrics.json",
+        "layout": "json_dict_series",
+        "timestamp_col": "series[0]",
+        "component_col": "metric_key.rsplit('_', 1)[0]",
+        "metric_name_col": "metric_key",
+        "metric_value_col": "series[1]",
+        "metric_type_col": "metric_key.rsplit('_', 1)[1]",
+        "timestamp_unit": "s",
+        "series_item": "[timestamp, value]",
+        "entity_level": "component"
+      }
+    },
+    "logs": {
+      "logs_csv": {
+        "file_pattern": "RCAEval-Incident-*/logs.csv",
+        "timestamp_col": "timestamp",
+        "component_col": "container_name",
+        "message_col": "message",
+        "timestamp_unit": "s"
+      }
+    },
+    "traces": {}
+  },
+  "tool_parameters": {}
+}

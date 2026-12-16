@@ -1,0 +1,16 @@
+{
+  "all_stage_family_exclusion_author_confirmed": true,
+  "confirmation_date": "2026-11-10",
+  "scope": [
+    "setup instance-specific inputs",
+    "initial learned knowledge",
+    "history trajectories and memory",
+    "source learning",
+    "Outer Gate validation",
+    "refinement"
+  ],
+  "separate_state_per_fold_author_protocol": true,
+  "final_test_frozen_author_protocol": true,
+  "meaning": "Author-confirmed experiment protocol, specifying family exclusions and state isolation for the supplied aggregate evaluation.",
+  "verification_scope": "aggregation_and_statistical_verification_from_recorded_counts"
+}

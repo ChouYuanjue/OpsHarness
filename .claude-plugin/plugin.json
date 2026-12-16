@@ -1,0 +1,21 @@
+{
+  "name": "ops-harness",
+  "displayName": "OpsHarness",
+  "version": "0.3.0",
+  "description": "Diagnose microservice incidents from telemetry and improve the harness with verified feedback.",
+  "license": "MIT",
+  "keywords": [
+    "rca",
+    "root-cause-analysis",
+    "observability",
+    "aiops",
+    "diagnosis"
+  ],
+  "userConfig": {
+    "dataset_path": {
+      "type": "directory",
+      "title": "Dataset path",
+      "description": "Path to your telemetry dataset directory. Configure later via /ops-harness:setup if unsure."
+    }
+  }
+}

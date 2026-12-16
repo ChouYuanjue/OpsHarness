@@ -1,0 +1,364 @@
+# OpsHarness Dataset Profile - OpenRCA Market
+
+dataset:
+  name: "openrca-market"
+  path: "/path/to/datasets/OpenRCA/Market"
+  organization: "mixed"
+  format: "csv"
+  description: >
+    OpenRCA Market telemetry dataset for an e-commerce microservice system.
+    The root is split into cloudbed-1 and cloudbed-2. Each cloudbed contains
+    a query.csv index plus date-partitioned telemetry under telemetry/YYYY_MM_DD,
+    with separate metric, log, and trace CSV sources.
+  external_knowledge_paths:
+    - "/path/to/knowledge/OpenRCA/market.md"
+
+time:
+  timezone: "Asia/Shanghai"
+  timestamp_unit: "mixed"
+  time_range:
+    - "2022-03-20 00:00:00+08:00"
+    - "2022-03-21 23:59:00+08:00"
+  source_units:
+    metrics: "s"
+    logs: "s"
+    traces: "ms"
+
+entities:
+  description: >
+    The dataset has two cloudbed partitions that share the same schema. Metrics
+    use multiple entity levels: service names in metric_service.csv, node-prefixed
+    pod/container IDs in metric_container.csv, Java runtime IDs in
+    metric_runtime.csv, node IDs in metric_node.csv, and mesh edge IDs in
+    metric_mesh.csv. Logs and traces use normalized pod names without the node
+    prefix. For pod/container RCA, normalize metric_container cmdb_id by removing
+    the leading "node-X." prefix when comparing against logs and traces.
+  types:
+    cloudbed:
+      description: "Independent deployment/testbed partition."
+      id_col: null
+      values: ["cloudbed-1", "cloudbed-2"]
+    service:
+      description: "Service-level KPI entity from metric_service.csv."
+      id_col: "service"
+      values:
+        - "adservice-grpc"
+        - "adservice-http"
+        - "cartservice-grpc"
+        - "checkoutservice-grpc"
+        - "currencyservice-grpc"
+        - "emailservice-grpc"
+        - "frontend-http"
+        - "paymentservice-grpc"
+        - "productcatalogservice-grpc"
+        - "recommendationservice-grpc"
+        - "shippingservice-grpc"
+    pod:
+      description: "Runtime pod/container name used by logs and traces, and derivable from metric_container cmdb_id."
+      id_col: "cmdb_id"
+      values:
+        - "adservice-0"
+        - "adservice-1"
+        - "adservice-2"
+        - "adservice2-0"
+        - "cartservice-0"
+        - "cartservice-1"
+        - "cartservice-2"
+        - "cartservice2-0"
+        - "checkoutservice-0"
+        - "checkoutservice-1"
+        - "checkoutservice-2"
+        - "checkoutservice2-0"
+        - "currencyservice-0"
+        - "currencyservice-1"
+        - "currencyservice-2"
+        - "currencyservice2-0"
+        - "emailservice-0"
+        - "emailservice-1"
+        - "emailservice-2"
+        - "emailservice2-0"
+        - "frontend-0"
+        - "frontend-1"
+        - "frontend-2"
+        - "frontend2-0"
+        - "paymentservice-0"
+        - "paymentservice-1"
+        - "paymentservice-2"
+        - "paymentservice2-0"
+        - "productcatalogservice-0"
+        - "productcatalogservice-1"
+        - "productcatalogservice-2"
+        - "productcatalogservice2-0"
+        - "recommendationservice-0"
+        - "recommendationservice-1"
+        - "recommendationservice-2"
+        - "recommendationservice2-0"
+        - "redis-cart-0"
+        - "redis-cart2-0"
+        - "shippingservice-0"
+        - "shippingservice-1"
+        - "shippingservice-2"
+        - "shippingservice2-0"
+    container:
+      description: "Node-prefixed pod/container ID from metric_container.csv."
+      id_col: "cmdb_id"
+      values: []
+    runtime_instance:
+      description: "Java/runtime metric entity from metric_runtime.csv."
+      id_col: "cmdb_id"
+      values: ["adservice.ts:8088", "adservice2.ts:8088"]
+    node:
+      description: "Kubernetes/host node entity from metric_node.csv."
+      id_col: "cmdb_id"
+      values: ["node-1", "node-2", "node-3", "node-4", "node-5", "node-6"]
+    mesh_edge:
+      description: "Istio/source/destination metric entity from metric_mesh.csv; primarily a dependency edge or sidecar signal."
+      id_col: "cmdb_id"
+      values: []
+
+sources:
+  metrics:
+    available: true
+    file_pattern: "cloudbed-*/telemetry/*/metric/*.csv"
+    format: "csv"
+    description: >
+      Metrics are partitioned by cloudbed and local date. metric_service.csv is a
+      wide service KPI table with rr, sr, mrt, and count. metric_container.csv,
+      metric_runtime.csv, metric_node.csv, and metric_mesh.csv are long-format
+      tables with timestamp, cmdb_id, kpi_name, and value. metric_mesh.csv contains
+      quoted kpi_name values with commas, so diagnosis code must use a CSV parser.
+    columns: ["timestamp", "service", "rr", "sr", "mrt", "count", "cmdb_id", "kpi_name", "value"]
+    schema:
+      timestamp: "timestamp"
+      entity:
+        service: "service"
+        pod: "cmdb_id"
+        container: "cmdb_id"
+        runtime_instance: "cmdb_id"
+        node: "cmdb_id"
+        mesh_edge: "cmdb_id"
+      metric_name: "kpi_name"
+      metric_value: "value"
+    sampling_interval: "60s"
+    layout_variants:
+      metric_service:
+        file_pattern: "cloudbed-*/telemetry/*/metric/metric_service.csv"
+        layout: "wide"
+        columns: ["service", "timestamp", "rr", "sr", "mrt", "count"]
+        schema:
+          timestamp: "timestamp"
+          entity: "service"
+          metric_columns: ["rr", "sr", "mrt", "count"]
+        timestamp_unit: "s"
+      metric_container:
+        file_pattern: "cloudbed-*/telemetry/*/metric/metric_container.csv"
+        layout: "long"
+        columns: ["timestamp", "cmdb_id", "kpi_name", "value"]
+        schema: {timestamp: "timestamp", entity: "cmdb_id", metric_name: "kpi_name", metric_value: "value"}
+        timestamp_unit: "s"
+      metric_runtime:
+        file_pattern: "cloudbed-*/telemetry/*/metric/metric_runtime.csv"
+        layout: "long"
+        columns: ["timestamp", "cmdb_id", "kpi_name", "value"]
+        schema: {timestamp: "timestamp", entity: "cmdb_id", metric_name: "kpi_name", metric_value: "value"}
+        timestamp_unit: "s"
+      metric_node:
+        file_pattern: "cloudbed-*/telemetry/*/metric/metric_node.csv"
+        layout: "long"
+        columns: ["timestamp", "cmdb_id", "kpi_name", "value"]
+        schema: {timestamp: "timestamp", entity: "cmdb_id", metric_name: "kpi_name", metric_value: "value"}
+        timestamp_unit: "s"
+      metric_mesh:
+        file_pattern: "cloudbed-*/telemetry/*/metric/metric_mesh.csv"
+        layout: "long"
+        columns: ["timestamp", "cmdb_id", "kpi_name", "value"]
+        schema: {timestamp: "timestamp", entity: "cmdb_id", metric_name: "kpi_name", metric_value: "value"}
+        timestamp_unit: "s"
+        parsing_note: "Use a CSV parser; some kpi_name values are quoted and contain commas."
+    categories:
+      service_kpi: ["rr", "sr", "mrt", "count"]
+      container_cpu: ["container_cpu_*"]
+      container_memory: ["container_memory_*", "container_spec_memory_*"]
+      container_network: ["container_network_*", "container_sockets"]
+      container_io: ["container_fs_*", "container_tasks_state.*"]
+      node_cpu: ["system.cpu.*", "system.load.*"]
+      node_memory: ["system.mem.*", "system.swap.*"]
+      node_disk_io: ["system.disk.*", "system.fs.*", "system.io.*"]
+      node_network: ["system.net.*", "system.tcp.*", "system.udp.*", "ping.can_connect"]
+      runtime_jvm: ["java_lang_*", "java_nio_*"]
+      mesh_istio: ["istio_agent_*", "istio_tcp_*"]
+
+  logs:
+    available: true
+    file_pattern: "cloudbed-*/telemetry/*/log/*.csv"
+    format: "csv"
+    description: >
+      Logs are split into log_service.csv for application logs and log_proxy.csv
+      for Envoy/Istio gateway/proxy access logs. Both use timestamp seconds,
+      cmdb_id pod names, log_name, and value as the message field.
+    columns: ["log_id", "timestamp", "cmdb_id", "log_name", "value"]
+    schema:
+      timestamp: "timestamp"
+      entity:
+        pod: "cmdb_id"
+      message: "value"
+      level: null
+      template: "log_name"
+      trace_id: null
+    layout_variants:
+      log_service: {file_pattern: "cloudbed-*/telemetry/*/log/log_service.csv", timestamp_unit: "s"}
+      log_proxy: {file_pattern: "cloudbed-*/telemetry/*/log/log_proxy.csv", timestamp_unit: "s"}
+
+  traces:
+    available: true
+    file_pattern: "cloudbed-*/telemetry/*/trace/trace_span.csv"
+    format: "csv"
+    description: >
+      Distributed trace spans. The timestamp is the start in Unix epoch milliseconds.
+      RPC duration is in microseconds. Divide it by 1000 for elapsed milliseconds.
+      cmdb_id is a pod name. parent_span links to the parent span.
+    columns: ["timestamp", "cmdb_id", "span_id", "trace_id", "duration", "type", "status_code", "operation_name", "parent_span"]
+    schema:
+      trace_id: "trace_id"
+      span_id: "span_id"
+      parent_span_id: "parent_span"
+      timestamp: "timestamp"
+      duration: "duration"
+      entity:
+        pod: "cmdb_id"
+      operation: "operation_name"
+      status: "status_code"
+
+extra_sources:
+  query_index:
+    available: true
+    file_pattern: "cloudbed-*/query.csv"
+    format: "csv"
+    description: >
+      Per-cloudbed incident/query index. Contents were not inspected during setup
+      to avoid accidental label leakage; line counts are cloudbed-1=71 and
+      cloudbed-2=79, which may include a header row.
+    access_policy: "metadata_only"
+    columns: []
+    schema: {}
+
+
+stats:
+  num_cases: null
+  num_query_lines: {cloudbed-1: 71, cloudbed-2: 79}
+  num_cloudbeds: 2
+  num_date_partitions: 4
+  num_entities: {cloudbed: 2, service: 11, pod: 42, container: 73, runtime_instance: 2, node: 6, mesh_edge: 183}
+  num_metrics: {metric_service: 4, metric_container: 64, metric_runtime: 333, metric_node: 59, metric_mesh: 129, total_observed: 589}
+  metric_rows: {metric_service: 63341, metric_container: 14801064, metric_runtime: 3832830, metric_node: 1958211, metric_mesh: 9076948, total_observed: 29732394}
+
+possible_root_cause_components:
+  - "node-1"
+  - "node-2"
+  - "node-3"
+  - "node-4"
+  - "node-5"
+  - "node-6"
+  - "adservice-0"
+  - "adservice-1"
+  - "adservice-2"
+  - "adservice2-0"
+  - "cartservice-0"
+  - "cartservice-1"
+  - "cartservice-2"
+  - "cartservice2-0"
+  - "checkoutservice-0"
+  - "checkoutservice-1"
+  - "checkoutservice-2"
+  - "checkoutservice2-0"
+  - "currencyservice-0"
+  - "currencyservice-1"
+  - "currencyservice-2"
+  - "currencyservice2-0"
+  - "emailservice-0"
+  - "emailservice-1"
+  - "emailservice-2"
+  - "emailservice2-0"
+  - "frontend-0"
+  - "frontend-1"
+  - "frontend-2"
+  - "frontend2-0"
+  - "paymentservice-0"
+  - "paymentservice-1"
+  - "paymentservice-2"
+  - "paymentservice2-0"
+  - "productcatalogservice-0"
+  - "productcatalogservice-1"
+  - "productcatalogservice-2"
+  - "productcatalogservice2-0"
+  - "recommendationservice-0"
+  - "recommendationservice-1"
+  - "recommendationservice-2"
+  - "recommendationservice2-0"
+  - "redis-cart-0"
+  - "redis-cart2-0"
+  - "shippingservice-0"
+  - "shippingservice-1"
+  - "shippingservice-2"
+  - "shippingservice2-0"
+  - "adservice-grpc"
+  - "adservice-http"
+  - "cartservice-grpc"
+  - "checkoutservice-grpc"
+  - "currencyservice-grpc"
+  - "emailservice-grpc"
+  - "frontend-http"
+  - "paymentservice-grpc"
+  - "productcatalogservice-grpc"
+  - "recommendationservice-grpc"
+  - "shippingservice-grpc"
+
+possible_root_cause_reasons:
+  - "container CPU load"
+  - "container memory load"
+  - "container network packet retransmission"
+  - "container network packet corruption"
+  - "container network latency"
+  - "container packet loss"
+  - "container process termination"
+  - "container read I/O load"
+  - "container write I/O load"
+  - "node CPU load"
+  - "node CPU spike"
+  - "node memory consumption"
+  - "node disk read I/O consumption"
+  - "node disk write I/O consumption"
+  - "node disk space consumption"
+
+domain_context:
+  scenario: "E-commerce microservice system"
+  architecture: "Kubernetes microservices with Istio/Envoy telemetry and failover"
+  topology_description: >
+    The system resembles Online Boutique/Hipstershop: frontend calls adservice,
+    cartservice, checkoutservice, currencyservice, productcatalogservice,
+    recommendationservice, and shippingservice; checkoutservice calls cart,
+    currency, email, payment, product catalog, and shipping; cartservice uses
+    redis-cart; productcatalogservice and adservice emit runtime metrics.
+  characteristics:
+    - "Two cloudbed partitions share schema and dates but should be analyzed independently."
+    - "Each service is deployed across multiple pods; pod and container refer to the same runtime unit."
+    - "A single pod fault may have weak service-level impact because of failover."
+    - "A service-level root cause means all pods of that service are faulty and service metrics should move strongly."
+    - "Faults can propagate through the call chain, so downstream/upstream anomalies must be separated from primary onset."
+
+notes: >
+  Use Asia/Shanghai for all datetime analysis. Metrics and logs use Unix seconds;
+  trace starts use Unix milliseconds and RPC durations use microseconds.
+  metric_service.csv is wide format; other metric
+  files are long format. metric_container cmdb_id values include a node prefix
+  such as node-6.adservice-0, while logs and traces use pod names such as
+  adservice-0. metric_mesh.csv contains quoted KPI names with commas and must be
+  read with a CSV parser.
+
+quality:
+  known_missing_sources: []
+  known_issues:
+    - "Logs and traces are GB-scale CSV files; always prune by cloudbed/date/time window and use chunked reads."
+    - "query.csv was counted but not inspected during setup because it may contain benchmark query or label information."
+
+tool_hints: {}

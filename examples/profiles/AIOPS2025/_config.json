@@ -1,0 +1,122 @@
+{
+  "dataset_name": "AIOPS2025",
+  "schema": {
+    "timestamp_col": "time_beijing",
+    "component_col": "obj_name",
+    "metric_name_col": "kpi_name",
+    "metric_value_col": "kpi_value"
+  },
+  "source_schemas": {
+    "metrics": {
+      "infra_metrics": {
+        "file_pattern": "*/metric-parquet/infra/{node,pod,tidb}/*.parquet",
+        "layout": "long",
+        "timestamp_col": "time_beijing",
+        "utc_time_col": "time",
+        "component_col": "obj_name",
+        "metric_name_col": "kpi_name",
+        "metric_value_col": "kpi_value",
+        "timestamp_unit": "us",
+        "timezone": "Asia/Shanghai",
+        "compression": "SNAPPY",
+        "optional_entity_cols": [
+          "kubernetes_node",
+          "namespace",
+          "pod",
+          "object_type"
+        ]
+      },
+      "apm_service_metrics": {
+        "file_pattern": "*/metric-parquet/apm/service/*.parquet",
+        "layout": "long",
+        "timestamp_col": "time_beijing",
+        "utc_time_col": "time",
+        "component_col": "obj_name",
+        "object_id_col": "object_id",
+        "object_type_col": "object_type",
+        "metric_name_col": "kpi_name",
+        "metric_value_col": "kpi_value",
+        "timestamp_unit": "us",
+        "timezone": "Asia/Shanghai",
+        "compression": "SNAPPY"
+      },
+      "apm_pod_metrics": {
+        "file_pattern": "*/metric-parquet/apm/pod/*.parquet",
+        "layout": "long",
+        "timestamp_col": "time_beijing",
+        "utc_time_col": "time",
+        "component_col": "obj_name",
+        "object_id_col": "object_id",
+        "object_type_col": "object_type",
+        "metric_name_col": "kpi_name",
+        "metric_value_col": "kpi_value",
+        "timestamp_unit": "us",
+        "timezone": "Asia/Shanghai",
+        "compression": "SNAPPY"
+      },
+      "apm_namespace_metrics": {
+        "file_pattern": "*/metric-parquet/apm/pod_ns_*.parquet",
+        "layout": "long",
+        "timestamp_col": "time_beijing",
+        "utc_time_col": "time",
+        "component_col": "obj_name",
+        "object_id_col": "object_id",
+        "object_type_col": "object_type",
+        "metric_name_col": "kpi_name",
+        "metric_value_col": "kpi_value",
+        "timestamp_unit": "us",
+        "timezone": "Asia/Shanghai",
+        "compression": "SNAPPY"
+      }
+    },
+    "logs": {
+      "filebeat_server": {
+        "file_pattern": "*/log-parquet/log_filebeat-server_YYYY-MM-DD_HH-00-00.parquet",
+        "timestamp_col": "time_beijing",
+        "utc_time_col": "@timestamp",
+        "namespace_col": "k8_namespace",
+        "pod_col": "pod_name",
+        "node_col": "node_name",
+        "component_col": "pod_name",
+        "message_col": "message",
+        "timestamp_unit": "us",
+        "timezone": "Asia/Shanghai",
+        "compression": "SNAPPY"
+      }
+    },
+    "traces": {
+      "jaeger_span": {
+        "file_pattern": "*/trace-parquet/trace_jaeger-span_YYYY-MM-DD_HH-00-00.parquet",
+        "trace_id_col": "traceID",
+        "span_id_col": "spanID",
+        "parent_span_id_col": "parent_spanid",
+        "timestamp_col": "time_beijing",
+        "utc_timestamp_us_col": "startTime",
+        "utc_timestamp_ms_col": "startTimeMillis",
+        "duration_col": "duration",
+        "operation_col": "operationName",
+        "component_col": "p_svc_name",
+        "service_col": "p_svc_name",
+        "pod_col": "p_pod_name",
+        "node_col": "p_node_name",
+        "child_service_col": "c_svc_name",
+        "child_pod_col": "c_pod_name",
+        "child_node_col": "c_node_name",
+        "status_col": "status_code",
+        "timestamp_unit": "us",
+        "duration_unit": "us",
+        "timezone": "Asia/Shanghai",
+        "compression": "SNAPPY"
+      }
+    },
+    "input_prompts": {
+      "input_json": {
+        "file_pattern": "input.json",
+        "case_id_col": "uuid",
+        "prompt_col": "Anomaly Description",
+        "time_window_unit": "iso8601 UTC"
+      }
+    }
+  },
+  "tool_parameters": {}
+}

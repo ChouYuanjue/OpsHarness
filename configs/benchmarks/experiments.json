@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "kind": "experiment_protocol",
+  "source": "OpsHarness paper and accompanying numerical supplement",
+  "reported_backbones": [
+    "GPT-5.5",
+    "Claude Sonnet 4.6",
+    "GLM-5.2",
+    "DeepSeek-V4"
+  ],
+  "shared_controls": {
+    "comparison_unit": "system_macro_query_accuracy",
+    "same_test_queries": true,
+    "same_model_and_budget_within_comparison": true,
+    "history": "all previously resolved incidents available at the same cutoff",
+    "history_content": [
+      "complete incident causes",
+      "positive trajectories",
+      "negative trajectories"
+    ],
+    "current_and_future_test_truth_visible": false,
+    "verification_feedback_to_evolver": "aggregate_only"
+  },
+  "methods": {
+    "Direct": {
+      "history_mode": "none",
+      "harness": "general_purpose",
+      "evolve": false
+    },
+    "no-evolve": {
+      "history_mode": "none",
+      "harness": "opsharness_initial",
+      "evolve": false
+    },
+    "3-shot ICL": {
+      "history_mode": "three_examples",
+      "evolve": false
+    },
+    "Raw-history": {
+      "history_mode": "search_all_raw_cases_and_truths",
+      "evolve": false
+    },
+    "Persistent-memory": {
+      "history_mode": "continually_updated_text_summaries"
+    },
+    "ExpeL-RCA": {
+      "history_mode": "same_incident_success_failure_insights_and_retrieval"
+    },
+    "OpsHarness-Full": {
+      "history_mode": "all_resolved_positive_and_negative",
+      "evolve": true
+    }
+  },
+  "experiments": {
+    "equal_history": {
+      "datasets": [
+        "OpenRCA",
+        "RCAEval"
+      ],
+      "methods": [
+        "Direct",
+        "no-evolve",
+        "3-shot ICL",
+        "Raw-history",
+        "Persistent-memory",
+        "ExpeL-RCA",
+        "OpsHarness-Full"
+      ]
+    },
+    "family_disjoint": {
+      "benchmarks": [
+        "OpenRCA",
+        "RCAEval"
+      ],
+      "folds": {
+        "A": {
+          "excluded_families": [
+            "DELAY",
+            "LOSS"
+          ],
+          "test_queries": {
+            "OpenRCA": 121,
+            "RCAEval": 90
+          },
+          "allowed_history_queries": {
+            "OpenRCA": 214,
+            "RCAEval": 180
+          }
+        },
+        "B": {
+          "excluded_families": [
+            "CPU",
+            "MEM"
+          ],
+          "test_queries": {
+            "OpenRCA": 120,
+            "RCAEval": 90
+          },
+          "allowed_history_queries": {
+            "OpenRCA": 215,
+            "RCAEval": 180
+          }
+        },
+        "C": {
+          "excluded_families": [
+            "DISK",
+            "SOCKET"
+          ],
+          "test_queries": {
+            "OpenRCA": 94,
+            "RCAEval": 90
+          },
+          "allowed_history_queries": {
+            "OpenRCA": 241,
+            "RCAEval": 180
+          }
+        }
+      },
+      "methods": [
+        "no-evolve",
+        "Raw-history",
+        "ExpeL-RCA",
+        "OpsHarness-Full"
+      ],
+      "online_repeats": 3,
+      "reset": "online diagnosis only; fixed adapted state per fold",
+      "exclude_test_families_from_learning_and_verification": true,
+      "primary_aggregation": "query-pooled folds within repeat",
+      "pooled_queries": {
+        "OpenRCA": 335,
+        "RCAEval": 270
+      },
+      "primary_interval": "paired t, df=2",
+      "primary_holm_family": "24 backbone/benchmark/comparator A@1 comparisons"
+    },
+    "component_ablations": {
+      "variants": [
+        "OpsHarness-Full",
+        "positive-only",
+        "no SKEL",
+        "no OP",
+        "no RULE",
+        "no TOOL"
+      ],
+      "retrain_from_same_initial_snapshot": true,
+      "benchmarks": [
+        "OpenRCA",
+        "RCAEval"
+      ],
+      "available_results": "benchmark means averaged across four backbones; descriptive comparison"
+    },
+    "partial_feedback": {
+      "available_fraction": 0.5
+    },
+    "history_size": {
+      "fixed_test_set": true,
+      "sizes": [
+        0,
+        18,
+        36,
+        54,
+        72
+      ],
+      "OpenRCA": {
+        "unit": "total history records balanced across three systems",
+        "equivalent_per_system": [
+          0,
+          6,
+          12,
+          18,
+          24
+        ]
+      },
+      "RCAEval": {
+        "unit": "history records per system",
+        "source_per_increment": 10,
+        "validation_per_increment": 8
+      }
+    },
+    "main_repeats": {
+      "runs": 5,
+      "reset": "setup/evolution and baseline state each run",
+      "fixed_test_partition": true,
+      "primary_aggregation": "equal six-system macro within run, then mean/sample SD",
+      "pairing": "aligned run IDs",
+      "primary_interval": "paired t, df=4",
+      "primary_holm_family": "12 Full vs three new history baselines A@1 comparisons"
+    }
+  },
+  "run_metadata_fields": [
+    "model_id",
+    "agent_cli_version",
+    "decoding_parameters",
+    "context_and_token_budgets",
+    "seed",
+    "history_manifest",
+    "test_manifest",
+    "initial_harness_hash",
+    "method_prompt",
+    "retrieval_configuration",
+    "memory_update_configuration",
+    "feedback_mask",
+    "statistical_estimator"
+  ],
+  "numerical_entrypoint": "results/revision/reproduce.py",
+  "gate": {
+    "accuracy": "Top-1 accuracy",
+    "cost": "mean_total_tokens",
+    "cost_tolerance_fraction": 0.05,
+    "cost_tolerance_minimum_tokens": 1,
+    "inner": "accOK and costOK and (delta_accuracy > 0 or delta_tokens < 0)",
+    "outer": "accOK and costOK",
+    "avg_score_is_gate_objective": false
+  },
+  "reproduction_scope": {
+    "numerical_inputs": "results/revision/input/",
+    "numerical_outputs": "results/revision/tables/",
+    "verification": "fresh numerical rebuild and comparison with distributed outputs",
+    "protocols": [
+      "testbed T temporal selection",
+      "verification bed B sampling",
+      "split audits",
+      "aggregate gate feedback",
+      "query scoring"
+    ],
+    "synthetic_examples": "evaluation/examples/"
+  },
+  "verification_bed": {
+    "role": "historical Outer Gate verification bed B",
+    "selector": "evaluation/select_verification_bed.py",
+    "size": 10,
+    "unit": "incidents; one query each",
+    "refresh_every_newly_resolved_incidents": 10,
+    "stratify_by": [
+      "fault_family",
+      "resolved_at"
+    ],
+    "time_bins": 3,
+    "time_bin_policy": "equal-width over eligible resolution timestamps; redistribute sparse slots",
+    "frozen_within_refinement": true,
+    "max_refinement_rounds": 3,
+    "disjoint_from_source": true,
+    "disjoint_from_evaluation_test_incidents": true,
+    "cutoff": "resolved_at <= evolution cutoff",
+    "feedback": "aggregate accuracy/cost predicates only"
+  },
+  "testbed": {
+    "role": "final evaluation testbed T",
+    "selector": "evaluation/select_testbed.py",
+    "group_by": [
+      "dataset",
+      "system"
+    ],
+    "order_by": "start (occurrence time)",
+    "history_fraction": 0.8,
+    "test_fraction": 0.2,
+    "reported_queries": 121,
+    "reported_unique_incidents": 104,
+    "recorded_system_denominators": [
+      11,
+      28,
+      30,
+      18,
+      18,
+      18
+    ],
+    "labels": "evaluator only",
+    "calculation_policy": "Numerical calculations use the recorded per-system denominators in results/revision/input; the manuscript cohort count is retained as a separate source field."
+  }
+}

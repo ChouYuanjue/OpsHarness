@@ -1,0 +1,425 @@
+# 脱敏示例：使用前请按本机目录更新 dataset.path 与 external_knowledge_paths。
+# OpsHarness Dataset Profile - RCABench Anonymized
+
+dataset:
+  name: "rcabench-anonymized"
+  path: "/path/to/datasets/RCABench_anonymized"
+  organization: "case_based"
+  format: "parquet"
+  description: >
+    RCABench anonymized microservice RCA dataset. The dataset root contains
+    1,338 incident directories named Incident-1 through Incident-1338 plus a
+    query.csv file. Each incident directory contains case-scoped metrics,
+    histogram metrics, logs, traces, env.json, and a .finished marker.
+  external_knowledge_paths:
+    - "/path/to/knowledge/RCABench.md"
+
+time:
+  timezone: "Asia/Shanghai"
+  timestamp_unit: "mixed"
+  time_range:
+    - "2025-07-17T02:19:35+00:00"
+    - "2025-09-06T19:10:47+00:00"
+  display_time_range:
+    - "2025-07-17T10:19:35+08:00"
+    - "2025-09-07T03:10:47+08:00"
+  source_units:
+    env_json_start_end: "unix_seconds"
+    parquet_time_columns: "timestamp[ns, tz=UTC]"
+  incident_window_seconds:
+    observed_values: [468, 470, 471, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482]
+
+entities:
+  description: >
+    The primary component identifier is service_name in all telemetry sources.
+    Kubernetes hierarchy is also present through attr.k8s.node.name,
+    attr.k8s.namespace.name, attr.k8s.pod.name, and attr.k8s.container.name.
+    Network and request-flow metrics use attr.source, attr.destination,
+    attr.source_workload, and attr.destination_workload. Pod identifiers carry
+    rollout suffixes; normalize them to service/container names for root-cause
+    output unless pod-level evidence is explicitly required.
+  types:
+    service:
+      description: "Application, database, message queue, load generator, or telemetry endpoint component."
+      id_col: "service_name"
+      values:
+        - "kubernetes-endpoints"
+        - "loadgenerator"
+        - "mysql"
+        - "rabbitmq"
+        - "ts-admin-basic-info-service"
+        - "ts-admin-order-service"
+        - "ts-admin-route-service"
+        - "ts-admin-travel-service"
+        - "ts-admin-user-service"
+        - "ts-assurance-service"
+        - "ts-auth-service"
+        - "ts-avatar-service"
+        - "ts-basic-service"
+        - "ts-cancel-service"
+        - "ts-config-service"
+        - "ts-consign-price-service"
+        - "ts-consign-service"
+        - "ts-contacts-service"
+        - "ts-delivery-service"
+        - "ts-execute-service"
+        - "ts-food-delivery-service"
+        - "ts-food-service"
+        - "ts-gateway-service"
+        - "ts-inside-payment-service"
+        - "ts-news-service"
+        - "ts-notification-service"
+        - "ts-order-other-service"
+        - "ts-order-service"
+        - "ts-payment-service"
+        - "ts-preserve-other-service"
+        - "ts-preserve-service"
+        - "ts-price-service"
+        - "ts-rebook-service"
+        - "ts-route-plan-service"
+        - "ts-route-service"
+        - "ts-seat-service"
+        - "ts-security-service"
+        - "ts-station-food-service"
+        - "ts-station-service"
+        - "ts-ticket-office-service"
+        - "ts-train-food-service"
+        - "ts-train-service"
+        - "ts-travel-plan-service"
+        - "ts-travel-service"
+        - "ts-travel2-service"
+        - "ts-ui-dashboard"
+        - "ts-user-service"
+        - "ts-verification-code-service"
+        - "ts-voucher-service"
+        - "ts-wait-order-service"
+    pod:
+      description: "Kubernetes pod name. Values are per-incident and include deployment suffixes."
+      id_col: "attr.k8s.pod.name"
+      values:
+        - "loadgenerator-8465b66847-7qxhm"
+        - "mysql-0"
+        - "rabbitmq-0"
+        - "ts-ui-dashboard-64f6f55bb5-gv7sr"
+        - "ts-travel2-service-79fb6f545d-xq859"
+    node:
+      description: "Kubernetes node name."
+      id_col: "attr.k8s.node.name"
+      values: ["master1", "worker1", "worker2", "worker3", "worker4", "worker5", "worker6"]
+    namespace:
+      description: "Kubernetes namespace from telemetry attributes and source/destination paths."
+      id_col: "attr.k8s.namespace.name"
+      values: ["kube-system", "monitoring", "ts0", "ts2", "ts4"]
+
+sources:
+  metrics:
+    available: true
+    file_pattern: "Incident-*/metrics*.parquet"
+    format: "parquet"
+    description: >
+      Metrics are case-scoped parquet files. metrics.parquet and
+      metrics_sum.parquet are long-format tables with time, metric, value, and
+      service_name columns. metrics_histogram.parquet uses the same time/metric
+      dimensions but has count, sum, min, and max value columns instead of value.
+    columns:
+      - "time"
+      - "metric"
+      - "value"
+      - "service_name"
+      - "count"
+      - "sum"
+      - "min"
+      - "max"
+      - "attr.k8s.node.name"
+      - "attr.k8s.namespace.name"
+      - "attr.k8s.statefulset.name"
+      - "attr.k8s.deployment.name"
+      - "attr.k8s.replicaset.name"
+      - "attr.k8s.pod.name"
+      - "attr.k8s.container.name"
+      - "attr.k8s.service.name"
+      - "attr.jvm.gc.action"
+      - "attr.jvm.gc.name"
+      - "attr.destination_workload"
+      - "attr.source_workload"
+      - "attr.destination"
+      - "attr.source"
+    schema:
+      timestamp: "time"
+      entity:
+        service: "service_name"
+        pod: "attr.k8s.pod.name"
+        node: "attr.k8s.node.name"
+        namespace: "attr.k8s.namespace.name"
+      metric_name: "metric"
+      metric_value: "value"
+    sampling_interval: "subsecond to second-level within an approximately 8-minute incident window"
+    layout_variants:
+      metrics:
+        file_pattern: "Incident-*/metrics.parquet"
+        layout: "long"
+        value_columns: ["value"]
+        representative_rows_per_case: 146436
+      metrics_sum:
+        file_pattern: "Incident-*/metrics_sum.parquet"
+        layout: "long"
+        value_columns: ["value"]
+        representative_rows_per_case: 159258
+      metrics_histogram:
+        file_pattern: "Incident-*/metrics_histogram.parquet"
+        layout: "histogram"
+        value_columns: ["count", "sum", "min", "max"]
+        representative_rows_per_case: 7043
+    categories:
+      cpu: ["container.cpu.*", "jvm.cpu.*", "jvm.system.cpu.*", "k8s.container.cpu_*", "k8s.pod.cpu*"]
+      memory: ["container.memory.*", "jvm.memory.*", "jvm.buffer.memory.*", "k8s.container.memory_*", "k8s.pod.memory*"]
+      network: ["hubble_*", "k8s.pod.network.*"]
+      request_latency: ["http.client.request.duration", "http.server.request.duration", "hubble_http_request_duration_*", "db.client.connections.pending_requests"]
+      storage: ["container.filesystem.*", "k8s.pod.filesystem.*"]
+      kubernetes_state: ["k8s.container.ready", "k8s.container.restarts", "k8s.deployment.*", "k8s.namespace.phase", "k8s.pod.phase", "k8s.replicaset.*", "k8s.statefulset.*"]
+      jvm_runtime: ["jvm.buffer.count", "jvm.class.*", "jvm.gc.duration", "jvm.thread.count"]
+      database_pool: ["db.client.connections.*"]
+      telemetry_pipeline: ["otlp.exporter.*", "processedLogs", "processedSpans", "queueSize"]
+
+  logs:
+    available: true
+    file_pattern: "Incident-*/logs.parquet"
+    format: "parquet"
+    description: >
+      Service logs with trace/span identifiers, severity level, service_name,
+      message, and Kubernetes pod/service/namespace attributes. Representative
+      Incident-1 has 142,301 rows.
+    columns:
+      - "time"
+      - "trace_id"
+      - "span_id"
+      - "level"
+      - "service_name"
+      - "message"
+      - "attr.k8s.pod.name"
+      - "attr.k8s.service.name"
+      - "attr.k8s.namespace.name"
+    schema:
+      timestamp: "time"
+      entity:
+        service: "service_name"
+        pod: "attr.k8s.pod.name"
+        namespace: "attr.k8s.namespace.name"
+      message: "message"
+      level: "level"
+      template: null
+      trace_id: "trace_id"
+
+  traces:
+    available: true
+    file_pattern: "Incident-*/traces.parquet"
+    format: "parquet"
+    description: >
+      Distributed spans with trace topology, operation name, span kind,
+      service_name, duration, status, Kubernetes attributes, HTTP method, and
+      HTTP status code. Representative Incident-1 has 203,823 rows.
+    columns:
+      - "time"
+      - "trace_id"
+      - "span_id"
+      - "parent_span_id"
+      - "span_name"
+      - "attr.span_kind"
+      - "service_name"
+      - "duration"
+      - "attr.status_code"
+      - "attr.k8s.pod.name"
+      - "attr.k8s.service.name"
+      - "attr.k8s.namespace.name"
+      - "attr.http.request.content_length"
+      - "attr.http.response.content_length"
+      - "attr.http.request.method"
+      - "attr.http.response.status_code"
+    schema:
+      trace_id: "trace_id"
+      span_id: "span_id"
+      parent_span_id: "parent_span_id"
+      timestamp: "time"
+      duration: "duration"
+      entity:
+        service: "service_name"
+        pod: "attr.k8s.pod.name"
+        namespace: "attr.k8s.namespace.name"
+      operation: "span_name"
+      status: "attr.status_code"
+      http_status: "attr.http.response.status_code"
+
+extra_sources:
+  query_csv:
+    available: true
+    file_pattern: "query.csv"
+    format: "csv"
+    description: "Root-level query list with query_index, incident, and instruction columns."
+    access_policy: "normal"
+    columns: ["query_index", "incident", "instruction"]
+    schema:
+      case_id: "incident"
+      query_index: "query_index"
+      instruction: "instruction"
+  env_json:
+    available: true
+    file_pattern: "Incident-*/env.json"
+    format: "json"
+    description: "Per-incident START, END, INCIDENT_ID, and TIMEZONE metadata."
+    access_policy: "normal"
+    columns: ["START", "END", "INCIDENT_ID", "TIMEZONE"]
+    schema:
+      case_id: "INCIDENT_ID"
+      start_time: "START"
+      end_time: "END"
+      timezone: "TIMEZONE"
+  evaluation_only:
+    available: false
+    file_pattern: "0-label | ground_truth.csv | manifest.csv | injection.json | conclusion.parquet"
+    format: "mixed"
+    description: >
+      RCABench background knowledge marks these as evaluation-only artifacts.
+      They were not present in the sampled dataset root and must not be used
+      during diagnosis.
+    access_policy: "evaluation_only"
+    columns: []
+    schema: {}
+
+stats:
+  num_cases: 1338
+  num_entities:
+    service: 50
+    node: 7
+    representative_incident_pods_metrics_sum: 56
+  num_metrics:
+    metrics_parquet_representative: 48
+    metrics_sum_representative: 32
+    metrics_histogram_representative: 7
+    representative_total_unique: 87
+  file_size_bytes:
+    metrics_parquet: {min: 400640, median: 458588, max: 505096}
+    metrics_sum_parquet: {min: 220456, median: 351434, max: 649033}
+    metrics_histogram_parquet: {min: 29068, median: 68289, max: 119882}
+    logs_parquet: {min: 1520364, median: 6564570, max: 15718344}
+    traces_parquet: {min: 2503008, median: 10247093, max: 22371300}
+
+possible_root_cause_components:
+  - "loadgenerator"
+  - "mysql"
+  - "rabbitmq"
+  - "ts-admin-basic-info-service"
+  - "ts-admin-order-service"
+  - "ts-admin-route-service"
+  - "ts-admin-travel-service"
+  - "ts-admin-user-service"
+  - "ts-assurance-service"
+  - "ts-auth-service"
+  - "ts-avatar-service"
+  - "ts-basic-service"
+  - "ts-cancel-service"
+  - "ts-config-service"
+  - "ts-consign-price-service"
+  - "ts-consign-service"
+  - "ts-contacts-service"
+  - "ts-delivery-service"
+  - "ts-execute-service"
+  - "ts-food-delivery-service"
+  - "ts-food-service"
+  - "ts-gateway-service"
+  - "ts-inside-payment-service"
+  - "ts-news-service"
+  - "ts-notification-service"
+  - "ts-order-other-service"
+  - "ts-order-service"
+  - "ts-payment-service"
+  - "ts-preserve-other-service"
+  - "ts-preserve-service"
+  - "ts-price-service"
+  - "ts-rebook-service"
+  - "ts-route-plan-service"
+  - "ts-route-service"
+  - "ts-seat-service"
+  - "ts-security-service"
+  - "ts-station-food-service"
+  - "ts-station-service"
+  - "ts-ticket-office-service"
+  - "ts-train-food-service"
+  - "ts-train-service"
+  - "ts-travel-plan-service"
+  - "ts-travel-service"
+  - "ts-travel2-service"
+  - "ts-ui-dashboard"
+  - "ts-user-service"
+  - "ts-verification-code-service"
+  - "ts-voucher-service"
+  - "ts-wait-order-service"
+
+possible_root_cause_reasons:
+  - "container-kill"
+  - "cpu-stress"
+  - "dns"
+  - "exception"
+  - "latency"
+  - "memory-stress"
+  - "mysql-latency"
+  - "network-bandwidth"
+  - "network-corrupt"
+  - "network-delay"
+  - "network-loss"
+  - "network-partition"
+  - "pod-failure"
+  - "pod-kill"
+  - "request-abort"
+  - "request-delay"
+  - "request-replace-method"
+  - "request-replace-path"
+  - "response-abort"
+  - "response-delay"
+  - "response-patch-body"
+  - "response-replace-body"
+  - "response-replace-code"
+  - "return"
+  - "time"
+
+domain_context:
+  scenario: "Train Ticket microservice benchmark"
+  architecture: "Kubernetes-hosted microservice application with OpenTelemetry-style metrics, logs, and traces"
+  topology_description: >
+    Services are Train Ticket style ts-* microservices. Trace parent/span
+    relationships and Hubble source/destination attributes provide the strongest
+    observed dependency evidence. mysql and rabbitmq are stateful backing
+    components; loadgenerator is a synthetic workload source.
+  characteristics:
+    - "Each incident is a self-contained case directory with all telemetry for the incident window."
+    - "Metrics are long-format parquet tables; logs and traces link through trace_id/span_id."
+    - "Network metrics include Hubble flow/drop/HTTP counters and source/destination attributes."
+    - "Diagnosis output should use RCABench's fixed root-cause reason vocabulary."
+
+notes: >
+  Efficient diagnosis should start from the requested Incident-* directory,
+  read env.json to get START/END and TIMEZONE, then load only the needed parquet
+  columns from that incident. Do not scan all 1,338 incidents for a single RCA.
+  The parquet files observed here have one row group per file, so time predicate
+  pushdown is limited; incident scoping and column projection are the main cost
+  controls. metrics.parquet can contain blank service_name rows for higher-level
+  Kubernetes objects; use pod/container/workload attributes to interpret those
+  rows or skip them when ranking service-level root causes.
+
+quality:
+  known_missing_sources: []
+  known_issues:
+    - "metrics.parquet includes blank service_name values for some Kubernetes-level rows."
+    - "logs and traces cover fewer services than metrics in a representative incident; missing log/trace rows for a service can be normal."
+    - "All representative parquet files have one row group, so row-group-level time pruning is not available."
+    - "kubernetes-endpoints appears as a Hubble telemetry service_name and is usually supporting evidence, not an application root-cause component."
+
+tool_hints:
+  anomaly_time_detection:
+    description: "Use the case env START/END window and parquet time columns to localize onset within the 8-minute incident."
+    parameters: {}
+  robust_scorer:
+    description: "Useful for zero-baseline jumps in Hubble, restart, error, and latency metrics."
+    parameters: {}
+  multimodal_threshold:
+    description: "Cross-check metric candidates with logs and traces for request/response, exception, DNS, time, and MySQL latency faults."
+    parameters: {}

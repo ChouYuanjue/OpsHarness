@@ -1,0 +1,21 @@
+{
+  "analysis_date": "2026-11-09",
+  "source_sha256": "abfde78d2aa7e05448332cdefb17a31ba82d772387e7381ac111527ce001752a",
+  "actual_runs_author_confirmed": true,
+  "metric": "final A@1",
+  "repetitions": 3,
+  "run_id_alignment_across_methods_and_folds_confirmed": true,
+  "reset_scope": "online_inference_only",
+  "setup_evolve_repeated_for_each_repetition": false,
+  "uncertainty_target": "online_inference_randomness_conditional_on_fixed_setup_evolve_artifacts_and_evaluation_queries",
+  "fair_comparison_and_matched_budgets_author_confirmed": true,
+  "split_definition_source": "context/family-split-definition.json",
+  "record_unit": "evaluation_query_or_record",
+  "original_record_sha256": "a84bc0b0475273dcf85ca65cc62d46c869364bcf9573637f58c4e2c92375cac3",
+  "all_stage_family_exclusion_author_confirmed": true,
+  "confirmation_update_date": "2026-11-10",
+  "verification_protocol_author_confirmed": true,
+  "verification_protocol_note": "Verification bed B is separate from the current source batch and fixed within retries. Only aggregate Outer Gate feedback is disclosed; source failures supply refinement negatives.",
+  "packaging_note": "Input SHA256 binds the anonymous normalized export; original_record_sha256 identifies the unchanged author record. Numeric named arrays are unchanged.",
+  "evidence_type": "author_confirmed_experiment_protocol_and_recorded_run_counts"
+}

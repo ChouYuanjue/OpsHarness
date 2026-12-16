@@ -1,0 +1,266 @@
+{
+  "stage_breakdown": [
+    {
+      "stage": "diagnosis",
+      "tokens_per_execution": 106000.0,
+      "seconds_per_execution": 325.0,
+      "executions_per_unit": 1.0,
+      "amortized_tokens": 106000.0,
+      "amortized_k_tokens": 106.0,
+      "token_share_pct": 28.359165984920512,
+      "amortized_stage_seconds": 325.0,
+      "stage_duration_share_pct": 81.79702606189493
+    },
+    {
+      "stage": "setup",
+      "tokens_per_execution": 820000.0,
+      "seconds_per_execution": 412.0,
+      "executions_per_unit": 0.008264462809917356,
+      "amortized_tokens": 6776.859504132231,
+      "amortized_k_tokens": 6.776859504132231,
+      "token_share_pct": 1.8130762597563403,
+      "amortized_stage_seconds": 3.4049586776859506,
+      "stage_duration_share_pct": 0.856970749841086
+    },
+    {
+      "stage": "evolution",
+      "tokens_per_execution": 750000.0,
+      "seconds_per_execution": 184.0,
+      "executions_per_unit": 0.1,
+      "amortized_tokens": 75000.0,
+      "amortized_k_tokens": 75.0,
+      "token_share_pct": 20.065447630839984,
+      "amortized_stage_seconds": 18.4,
+      "stage_duration_share_pct": 4.6309700908888205
+    },
+    {
+      "stage": "verification",
+      "tokens_per_execution": 1550000.0,
+      "seconds_per_execution": 421.0,
+      "executions_per_unit": 0.12,
+      "amortized_tokens": 186000.0,
+      "amortized_k_tokens": 186.0,
+      "token_share_pct": 49.762310124483164,
+      "amortized_stage_seconds": 50.52,
+      "stage_duration_share_pct": 12.715033097375173
+    }
+  ],
+  "monetary_by_backbone": [
+    {
+      "backbone": "GPT-5.5",
+      "usd_per_unit": 1.8348,
+      "ratio_to_minimum_reported_cost": 107.29824561403508
+    },
+    {
+      "backbone": "Claude Sonnet 4.6",
+      "usd_per_unit": 0.9174,
+      "ratio_to_minimum_reported_cost": 53.64912280701754
+    },
+    {
+      "backbone": "GLM-5.2（BigModel）",
+      "usd_per_unit": 0.2514,
+      "ratio_to_minimum_reported_cost": 14.701754385964913
+    },
+    {
+      "backbone": "DeepSeek-V4-Flash",
+      "usd_per_unit": 0.0171,
+      "ratio_to_minimum_reported_cost": 1.0
+    }
+  ],
+  "reconciliation": [
+    {
+      "metric": "tokens",
+      "reported": 373800.0,
+      "recomputed": 373776.85950413224,
+      "reported_minus_recomputed": 23.140495867768596,
+      "unit": "tokens / accounting unit"
+    },
+    {
+      "metric": "seconds",
+      "reported": 397.3,
+      "recomputed": 397.32495867768597,
+      "reported_minus_recomputed": -0.024958677685950413,
+      "unit": "amortized sum of stage seconds / accounting unit"
+    },
+    {
+      "metric": "usd",
+      "reported": 0.7552,
+      "recomputed": 0.755175,
+      "reported_minus_recomputed": 2.5e-05,
+      "unit": "settled USD / accounting unit"
+    }
+  ],
+  "totals": {
+    "tokens_per_unit": 373776.85950413224,
+    "amortized_stage_seconds_per_unit": 397.32495867768597,
+    "mean_settled_usd_per_unit": 0.755175,
+    "diagnosis_tokens": 106000.0,
+    "diagnosis_seconds": 325.0,
+    "maintenance_tokens": 267776.85950413224,
+    "maintenance_stage_seconds": 72.32495867768596,
+    "maintenance_token_share_pct": 71.64083401507949,
+    "maintenance_stage_time_share_pct": 18.202973938105078,
+    "full_to_diagnosis_token_ratio": 3.5261967877748326,
+    "maintenance_to_diagnosis_token_ratio": 2.5261967877748326,
+    "stage_time_sum_to_diagnosis_time_ratio": 1.22253833439288,
+    "maintenance_stage_time_over_diagnosis_pct": 22.253833439287984,
+    "verification_share_of_maintenance_tokens_pct": 69.46081911052127,
+    "no_setup_recurring_token_floor": 367000.0
+  },
+  "frequency_scenarios": [
+    {
+      "evolution_executions_per_unit": 0.05,
+      "verification_executions_per_unit": 0.06,
+      "tokens_per_unit": 243276.85950413224,
+      "amortized_stage_seconds_per_unit": 362.86495867768593,
+      "observed_frequency_setting": false,
+      "status": "analytical accounting scenario; performance and actual feasibility unmeasured"
+    },
+    {
+      "evolution_executions_per_unit": 0.05,
+      "verification_executions_per_unit": 0.12,
+      "tokens_per_unit": 336276.85950413224,
+      "amortized_stage_seconds_per_unit": 388.1249586776859,
+      "observed_frequency_setting": false,
+      "status": "analytical accounting scenario; performance and actual feasibility unmeasured"
+    },
+    {
+      "evolution_executions_per_unit": 0.05,
+      "verification_executions_per_unit": 0.24,
+      "tokens_per_unit": 522276.85950413224,
+      "amortized_stage_seconds_per_unit": 438.64495867768596,
+      "observed_frequency_setting": false,
+      "status": "analytical accounting scenario; performance and actual feasibility unmeasured"
+    },
+    {
+      "evolution_executions_per_unit": 0.1,
+      "verification_executions_per_unit": 0.06,
+      "tokens_per_unit": 280776.85950413224,
+      "amortized_stage_seconds_per_unit": 372.0649586776859,
+      "observed_frequency_setting": false,
+      "status": "analytical accounting scenario; performance and actual feasibility unmeasured"
+    },
+    {
+      "evolution_executions_per_unit": 0.1,
+      "verification_executions_per_unit": 0.12,
+      "tokens_per_unit": 373776.85950413224,
+      "amortized_stage_seconds_per_unit": 397.32495867768597,
+      "observed_frequency_setting": true,
+      "status": "observed-frequency accounting reconstruction from reported actual aggregates"
+    },
+    {
+      "evolution_executions_per_unit": 0.1,
+      "verification_executions_per_unit": 0.24,
+      "tokens_per_unit": 559776.8595041322,
+      "amortized_stage_seconds_per_unit": 447.84495867768595,
+      "observed_frequency_setting": false,
+      "status": "analytical accounting scenario; performance and actual feasibility unmeasured"
+    },
+    {
+      "evolution_executions_per_unit": 0.2,
+      "verification_executions_per_unit": 0.06,
+      "tokens_per_unit": 355776.85950413224,
+      "amortized_stage_seconds_per_unit": 390.46495867768596,
+      "observed_frequency_setting": false,
+      "status": "analytical accounting scenario; performance and actual feasibility unmeasured"
+    },
+    {
+      "evolution_executions_per_unit": 0.2,
+      "verification_executions_per_unit": 0.12,
+      "tokens_per_unit": 448776.85950413224,
+      "amortized_stage_seconds_per_unit": 415.72495867768595,
+      "observed_frequency_setting": false,
+      "status": "analytical accounting scenario; performance and actual feasibility unmeasured"
+    },
+    {
+      "evolution_executions_per_unit": 0.2,
+      "verification_executions_per_unit": 0.24,
+      "tokens_per_unit": 634776.8595041322,
+      "amortized_stage_seconds_per_unit": 466.24495867768593,
+      "observed_frequency_setting": false,
+      "status": "analytical accounting scenario; performance and actual feasibility unmeasured"
+    }
+  ],
+  "single_setup_horizon_scenarios": [
+    {
+      "assumed_units_per_single_setup": 10,
+      "tokens_per_unit": 449000.0,
+      "status": "single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+    },
+    {
+      "assumed_units_per_single_setup": 50,
+      "tokens_per_unit": 383400.0,
+      "status": "single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+    },
+    {
+      "assumed_units_per_single_setup": 100,
+      "tokens_per_unit": 375200.0,
+      "status": "single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+    },
+    {
+      "assumed_units_per_single_setup": 121,
+      "tokens_per_unit": 373776.85950413224,
+      "status": "single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+    },
+    {
+      "assumed_units_per_single_setup": 500,
+      "tokens_per_unit": 368640.0,
+      "status": "single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+    },
+    {
+      "assumed_units_per_single_setup": 1000,
+      "tokens_per_unit": 367820.0,
+      "status": "single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+    }
+  ],
+  "ten_percent_stage_savings": [
+    {
+      "stage": "setup",
+      "assumed_stage_token_reduction_pct": 10,
+      "total_tokens_saved_per_unit": 677.6859504132232,
+      "total_token_reduction_pct": 0.18130762597563402,
+      "status": "arithmetic sensitivity only; no claim about preserved accuracy"
+    },
+    {
+      "stage": "evolution",
+      "assumed_stage_token_reduction_pct": 10,
+      "total_tokens_saved_per_unit": 7500.0,
+      "total_token_reduction_pct": 2.0065447630839985,
+      "status": "arithmetic sensitivity only; no claim about preserved accuracy"
+    },
+    {
+      "stage": "verification",
+      "assumed_stage_token_reduction_pct": 10,
+      "total_tokens_saved_per_unit": 18600.0,
+      "total_token_reduction_pct": 4.9762310124483164,
+      "status": "arithmetic sensitivity only; no claim about preserved accuracy"
+    }
+  ],
+  "statistics": {
+    "ci_estimable": false,
+    "sd_estimable": false,
+    "latency_quantiles_estimable": false,
+    "reason": "descriptive accounting from reported stage means and four fixed backbone means"
+  },
+  "analysis_date": "2026-11-10",
+  "source_sha256": "ff473094a0fa035ac55222ed5e84608aec1b9dd72d290461f0505c137f561c5f",
+  "context": {
+    "analysis_date": "2026-11-10",
+    "source_sha256": "ff473094a0fa035ac55222ed5e84608aec1b9dd72d290461f0505c137f561c5f",
+    "actual_run_records_author_confirmed": true,
+    "aggregate_scope": "mean_over_four_backbones",
+    "equal_evaluation_sample_counts_across_backbones": true,
+    "incident_case_query_same_accounting_unit_in_this_cost_report": true,
+    "monetary_basis": "actual_settled_USD",
+    "deepseek_accuracy_alias": "DeepSeek-V4",
+    "deepseek_actual_model": "DeepSeek-V4-Flash",
+    "includes_inner_outer_gates_baseline_reruns_failures_rejections_retries": true,
+    "reported_397_3_seconds_definition": "frequency_weighted_sum_of_stage_durations_per_accounting_unit",
+    "reported_325_seconds_definition": "source_reported_end_to_end_query_diagnosis_latency",
+    "original_record_sha256": "ff473094a0fa035ac55222ed5e84608aec1b9dd72d290461f0505c137f561c5f",
+    "packaging_note": "Input SHA256 binds the anonymous normalized export; original_record_sha256 identifies the unchanged author record. Numeric named arrays are unchanged.",
+    "evidence_type": "author_confirmed_lifecycle_accounting_and_reported_stage_aggregates",
+    "verification_scope": "frequency_weighted_stage_accounting_and_equal_sample_mean_of_settled_backbone_costs"
+  },
+  "input_precision_note": "recomputed digits audit arithmetic of displayed rounded inputs; they are not additional measurement precision"
+}

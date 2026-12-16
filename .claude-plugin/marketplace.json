@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "opsharness",
+  "version": "1.0.0",
+  "description": "OpsHarness plugin marketplace",
+  "owner": {
+    "name": "OpsHarness contributors"
+  },
+  "plugins": [
+    {
+      "name": "ops-harness",
+      "description": "Root cause analysis with telemetry, diagnostic skills and verified feedback.",
+      "version": "0.3.0",
+      "author": {
+        "name": "OpsHarness contributors"
+      },
+      "source": "./",
+      "category": "productivity",
+      "tags": [
+        "rca",
+        "observability",
+        "aiops",
+        "diagnosis"
+      ]
+    }
+  ]
+}

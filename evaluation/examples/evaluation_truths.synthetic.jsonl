@@ -1,0 +1,5 @@
+{"dataset": "rcaeval", "system": "ob", "incident_id": "synthetic-a", "query_id": "q1", "root_causes": [{"root cause component": "cartservice", "root cause reason": "cpu", "root cause occurrence datetime": null}], "synthetic": true}
+{"dataset": "rcaeval", "system": "ob", "incident_id": "synthetic-a", "query_id": "q2", "root_causes": [{"root cause component": "cartservice", "root cause reason": "cpu", "root cause occurrence datetime": null}], "synthetic": true}
+{"dataset": "rcaeval", "system": "ob", "incident_id": "synthetic-b", "query_id": "q1", "root_causes": [{"root cause component": "cartservice", "root cause reason": "cpu", "root cause occurrence datetime": null}], "synthetic": true}
+{"dataset": "rcaeval", "system": "ss", "incident_id": "synthetic-c", "query_id": "q1", "root_causes": [{"root cause component": "cartservice", "root cause reason": "cpu", "root cause occurrence datetime": null}], "synthetic": true}
+{"dataset": "rcaeval", "system": "ss", "incident_id": "synthetic-d", "query_id": "q1", "root_causes": [{"root cause component": "cartservice", "root cause reason": "cpu", "root cause occurrence datetime": null}], "synthetic": true}

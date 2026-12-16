@@ -1,0 +1,8 @@
+{
+  "source": "Component-level ablations.md",
+  "source_sha256": "4452baae49862975604d12bfafe0b9b223d0f13eace85290110fd26a79d8d23b",
+  "benchmark_mean_weighting": "two benchmarks equally weighted after the reported backbone average",
+  "confidence_intervals_estimable": false,
+  "scope_note": "Separate component-ablation experiment: its Full mean and variant comparisons are calculated from the supplied benchmark means.",
+  "supplied_statistic": "reported_benchmark_means_averaged_across_four_backbones"
+}

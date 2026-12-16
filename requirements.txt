@@ -1,0 +1,7 @@
+# Analysis environment for a source checkout. For the paper tables only,
+# use results/revision/requirements.txt in an independent environment.
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+pyyaml>=6.0

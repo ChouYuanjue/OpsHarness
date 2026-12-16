@@ -1,0 +1,7 @@
+assumed_units_per_single_setup,tokens_per_unit,status
+10,449000.0,"single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+50,383400.0,"single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+100,375200.0,"single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+121,373776.85950413224,"single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+500,368640.0,"single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"
+1000,367820.0,"single-initial-setup scenario; maintenance density and stage means held fixed, not measured deployment"

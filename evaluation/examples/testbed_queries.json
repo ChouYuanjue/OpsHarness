@@ -1,0 +1,83 @@
+{
+  "provenance": "SYNTHETIC EXAMPLE ONLY; not a paper experiment",
+  "records": [
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "heldout-00",
+      "query_id": "query-heldout-00",
+      "fault_family": "DELAY",
+      "fault_template": "delay-template-a",
+      "start": "2026-01-02T06:00:00Z",
+      "end": "2026-01-02T06:10:00Z",
+      "resolved_at": "2026-01-02T06:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T06:00:00+00:00 and 2026-01-02T06:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "heldout-01",
+      "query_id": "query-heldout-01",
+      "fault_family": "LOSS",
+      "fault_template": "loss-template-a",
+      "start": "2026-01-02T07:00:00Z",
+      "end": "2026-01-02T07:10:00Z",
+      "resolved_at": "2026-01-02T07:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T07:00:00+00:00 and 2026-01-02T07:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "heldout-02",
+      "query_id": "query-heldout-02",
+      "fault_family": "DELAY",
+      "fault_template": "delay-template-a",
+      "start": "2026-01-02T08:00:00Z",
+      "end": "2026-01-02T08:10:00Z",
+      "resolved_at": "2026-01-02T08:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T08:00:00+00:00 and 2026-01-02T08:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "heldout-03",
+      "query_id": "query-heldout-03",
+      "fault_family": "LOSS",
+      "fault_template": "loss-template-a",
+      "start": "2026-01-02T09:00:00Z",
+      "end": "2026-01-02T09:10:00Z",
+      "resolved_at": "2026-01-02T09:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T09:00:00+00:00 and 2026-01-02T09:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "heldout-04",
+      "query_id": "query-heldout-04",
+      "fault_family": "DELAY",
+      "fault_template": "delay-template-a",
+      "start": "2026-01-02T10:00:00Z",
+      "end": "2026-01-02T10:10:00Z",
+      "resolved_at": "2026-01-02T10:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T10:00:00+00:00 and 2026-01-02T10:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "heldout-05",
+      "query_id": "query-heldout-05",
+      "fault_family": "LOSS",
+      "fault_template": "loss-template-a",
+      "start": "2026-01-02T11:00:00Z",
+      "end": "2026-01-02T11:10:00Z",
+      "resolved_at": "2026-01-02T11:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T11:00:00+00:00 and 2026-01-02T11:10:00+00:00."
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+# OpsHarness Dataset Profile — RCAEval Online Boutique
+# This is a concrete example based on the rcaeval-ob dataset.
+
+dataset:
+  name: "rcaeval-ob"
+  path: "/path/to/RCAEval-V2-Data/ob"
+  organization: "case_based"
+  format: "json"
+  description: >
+    RCAEval Online Boutique (Hipster Shop) microservice fault injection dataset.
+    12 microservices, 72 metrics per case, 90 incident cases.
+    Each case is a numbered directory (e.g. 1/, 2/) containing metrics.json,
+    logs.json, and traces.json.
+  external_knowledge_paths: []
+
+time:
+  timezone: "UTC"
+  timestamp_unit: "s"
+  time_range:
+    - null
+    - null
+
+entities:
+  description: >
+    Single entity type: microservice. 12 services in a Google Online Boutique
+    e-commerce demo. frontend-external is an external load generator, not a real
+    service. redis is the only stateful service (cache/database). Entity identifier
+    column is "cmdb_id" in metrics and "serviceName" in traces.
+  types:
+    service:
+      description: "Microservice in the Online Boutique system"
+      id_col: "cmdb_id"
+      values:
+        - "adservice"
+        - "cartservice"
+        - "checkoutservice"
+        - "currencyservice"
+        - "emailservice"
+        - "frontend"
+        - "frontend-external"
+        - "paymentservice"
+        - "productcatalogservice"
+        - "recommendationservice"
+        - "redis"
+        - "shippingservice"
+
+sources:
+  metrics:
+    available: true
+    file_pattern: "*/metrics.json"
+    format: "json"
+    description: >
+      Per-case metric time series. Metric names follow the pattern
+      {service}_{type} where type is one of: cpu, mem, diskio, socket,
+      workload, error, latency-50, latency-90.
+    columns:
+      - "timestamp"
+      - "cmdb_id"
+      - "kpi_name"
+      - "value"
+    schema:
+      timestamp: "timestamp"
+      entity:
+        service: "cmdb_id"
+      metric_name: "kpi_name"
+      metric_value: "value"
+    sampling_interval: "10s"
+    categories:
+      cpu:
+        - "adservice_cpu"
+        - "cartservice_cpu"
+        - "checkoutservice_cpu"
+        - "currencyservice_cpu"
+        - "emailservice_cpu"
+        - "frontend_cpu"
+        - "paymentservice_cpu"
+        - "productcatalogservice_cpu"
+        - "recommendationservice_cpu"
+        - "redis_cpu"
+        - "shippingservice_cpu"
+      mem:
+        - "adservice_mem"
+        - "cartservice_mem"
+        - "checkoutservice_mem"
+        - "currencyservice_mem"
+        - "emailservice_mem"
+        - "frontend_mem"
+        - "paymentservice_mem"
+        - "productcatalogservice_mem"
+        - "recommendationservice_mem"
+        - "redis_mem"
+        - "shippingservice_mem"
+      latency-50:
+        - "adservice_latency-50"
+        - "cartservice_latency-50"
+        - "checkoutservice_latency-50"
+        - "currencyservice_latency-50"
+        - "emailservice_latency-50"
+        - "frontend_latency-50"
+        - "paymentservice_latency-50"
+        - "productcatalogservice_latency-50"
+        - "recommendationservice_latency-50"
+        - "shippingservice_latency-50"
+      latency-90:
+        - "adservice_latency-90"
+        - "cartservice_latency-90"
+        - "checkoutservice_latency-90"
+        - "currencyservice_latency-90"
+        - "emailservice_latency-90"
+        - "frontend_latency-90"
+        - "paymentservice_latency-90"
+        - "productcatalogservice_latency-90"
+        - "recommendationservice_latency-90"
+        - "shippingservice_latency-90"
+      workload:
+        - "adservice_workload"
+        - "cartservice_workload"
+        - "checkoutservice_workload"
+        - "currencyservice_workload"
+        - "emailservice_workload"
+        - "frontend-external_workload"
+        - "frontend_workload"
+        - "paymentservice_workload"
+        - "productcatalogservice_workload"
+        - "recommendationservice_workload"
+        - "shippingservice_workload"
+      error:
+        - "currencyservice_error"
+        - "frontend-external_error"
+        - "frontend_error"
+        - "productcatalogservice_error"
+      diskio:
+        - "adservice_diskio"
+        - "emailservice_diskio"
+        - "recommendationservice_diskio"
+        - "redis_diskio"
+      socket:
+        - "adservice_socket"
+        - "cartservice_socket"
+        - "checkoutservice_socket"
+        - "currencyservice_socket"
+        - "emailservice_socket"
+        - "frontend_socket"
+        - "paymentservice_socket"
+        - "productcatalogservice_socket"
+        - "recommendationservice_socket"
+        - "redis_socket"
+        - "shippingservice_socket"
+
+  logs:
+    available: true
+    file_pattern: "*/logs.json"
+    format: "json"
+    description: "Per-case log events from each microservice container."
+    columns:
+      - "timestamp"
+      - "container_name"
+      - "message"
+    schema:
+      timestamp: "timestamp"
+      entity:
+        service: "container_name"
+      message: "message"
+      level: null
+      template: null
+      trace_id: null
+
+  traces:
+    available: true
+    file_pattern: "*/traces.json"
+    format: "json"
+    description: "Per-case distributed traces with spans across microservices."
+    columns:
+      - "time"
+      - "traceID"
+      - "spanID"
+      - "serviceName"
+      - "methodName"
+      - "operationName"
+      - "startTimeMillis"
+      - "startTime"
+      - "duration"
+      - "statusCode"
+      - "parentSpanID"
+    schema:
+      trace_id: "traceID"
+      span_id: "spanID"
+      parent_span_id: "parentSpanID"
+      timestamp: "startTimeMillis"
+      duration: "duration"
+      entity:
+        service: "serviceName"
+      operation: "operationName"
+      status: "statusCode"
+
+extra_sources:
+  ground_truth:
+    available: true
+    file_pattern: "*/record.csv"
+    format: "csv"
+    description: "Ground truth labels for each case. Never access during diagnosis."
+    access_policy: "inaccessible_to_agent"
+    columns: []
+    schema: {}
+
+stats:
+  num_cases: 90
+  num_entities:
+    service: 12
+  num_metrics: 72
+
+possible_root_cause_components:
+  - "adservice"
+  - "cartservice"
+  - "checkoutservice"
+  - "currencyservice"
+  - "emailservice"
+  - "frontend"
+  - "paymentservice"
+  - "productcatalogservice"
+  - "recommendationservice"
+  - "redis"
+  - "shippingservice"
+
+possible_root_cause_reasons:
+  - "CPU saturation"
+  - "network latency"
+  - "disk I/O overload"
+  - "network packet loss"
+  - "memory exhaustion"
+  - "socket error"
+
+domain_context:
+  scenario: "e-commerce"
+  architecture: "microservice"
+  topology_description: >
+    Google Online Boutique (Hipster Shop) demo.
+    Request chain: frontend -> [adservice, cartservice, checkoutservice,
+    currencyservice, emailservice, paymentservice, productcatalogservice,
+    recommendationservice, shippingservice] -> redis.
+    frontend-external is an external load generator.
+  characteristics:
+    - "Complex topology with many service dependencies"
+    - "Multi-tier architecture"
+    - "Stateful service: redis (cache/database)"
+    - "frontend-external is a load generator, not a real service"
+
+notes: >
+  Timestamps are UTC unix epoch in seconds. Use UTC time strings in queries.
+  Metric naming convention: {component}_{type} where type is one of
+  cpu, mem, diskio, socket, workload, error, latency-50, latency-90.
+  Socket metrics are nearly constant across most services — treat as noise.
+  Some diskio metrics (emailservice_diskio, recommendationservice_diskio) are
+  also constant. frontend-external is a load generator, not a real microservice —
+  exclude from root cause candidates.
+
+quality:
+  known_missing_sources: []
+  known_issues:
+    - "Socket metrics nearly constant and uninformative for most services"
+    - "emailservice_diskio and recommendationservice_diskio are constant"
+
+tool_hints:
+  z_score:
+    description: "Primary anomaly detection method"
+    parameters:
+      z_threshold: 3.0
+  isolation_forest:
+    description: "Alternative anomaly detection for non-Gaussian distributions"
+    parameters:
+      contamination: 0.05
+  stable_anomaly_recovery:
+    description: "Not effective for this dataset — metrics are too short per case"
+    parameters:
+      stable_window_size: 5
+      recovery_window_size: 5

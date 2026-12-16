@@ -1,0 +1,217 @@
+model,baseline,metric,omitted,delta_mean
+GPT-5.5,Raw-history,A@1,Tel,12.26666666666667
+GPT-5.5,Raw-history,A@1,Bank,13.175757575757581
+GPT-5.5,Raw-history,A@1,Mkt,13.575757575757578
+GPT-5.5,Raw-history,A@1,OB,12.064646464646467
+GPT-5.5,Raw-history,A@1,SS,12.953535353535354
+GPT-5.5,Raw-history,A@1,TT,11.842424242424245
+GPT-5.5,Raw-history,A@3,Tel,13.266666666666666
+GPT-5.5,Raw-history,A@3,Bank,13.903030303030302
+GPT-5.5,Raw-history,A@3,Mkt,13.969696969696972
+GPT-5.5,Raw-history,A@3,OB,12.45858585858586
+GPT-5.5,Raw-history,A@3,SS,15.791919191919195
+GPT-5.5,Raw-history,A@3,TT,15.125252525252526
+GPT-5.5,Raw-history,Avg,Tel,5.4719999999999995
+GPT-5.5,Raw-history,Avg,Bank,5.587999999999999
+GPT-5.5,Raw-history,Avg,Mkt,4.975999999999999
+GPT-5.5,Raw-history,Avg,OB,7.947999999999999
+GPT-5.5,Raw-history,Avg,SS,7.043999999999999
+GPT-5.5,Raw-history,Avg,TT,7.331999999999999
+GPT-5.5,Persistent-memory,A@1,Tel,18.450793650793656
+GPT-5.5,Persistent-memory,A@1,Bank,13.931313131313136
+GPT-5.5,Persistent-memory,A@1,Mkt,17.22655122655123
+GPT-5.5,Persistent-memory,A@1,OB,18.470995670995677
+GPT-5.5,Persistent-memory,A@1,SS,19.582106782106784
+GPT-5.5,Persistent-memory,A@1,TT,19.13766233766234
+GPT-5.5,Persistent-memory,A@3,Tel,20.63809523809524
+GPT-5.5,Persistent-memory,A@3,Bank,17.06666666666667
+GPT-5.5,Persistent-memory,A@3,Mkt,19.571428571428577
+GPT-5.5,Persistent-memory,A@3,OB,20.63809523809524
+GPT-5.5,Persistent-memory,A@3,SS,21.971428571428575
+GPT-5.5,Persistent-memory,A@3,TT,23.30476190476191
+GPT-5.5,Persistent-memory,Avg,Tel,10.668000000000001
+GPT-5.5,Persistent-memory,Avg,Bank,8.26
+GPT-5.5,Persistent-memory,Avg,Mkt,9.104
+GPT-5.5,Persistent-memory,Avg,OB,13.052000000000001
+GPT-5.5,Persistent-memory,Avg,SS,12.467999999999998
+GPT-5.5,Persistent-memory,Avg,TT,12.508
+GPT-5.5,ExpeL-RCA,A@1,Tel,12.526984126984129
+GPT-5.5,ExpeL-RCA,A@1,Bank,10.682828282828286
+GPT-5.5,ExpeL-RCA,A@1,Mkt,10.854256854256857
+GPT-5.5,ExpeL-RCA,A@1,OB,10.809812409812412
+GPT-5.5,ExpeL-RCA,A@1,SS,11.254256854256855
+GPT-5.5,ExpeL-RCA,A@1,TT,10.143145743145746
+GPT-5.5,ExpeL-RCA,A@3,Tel,16.177777777777777
+GPT-5.5,ExpeL-RCA,A@3,Bank,14.72323232323232
+GPT-5.5,ExpeL-RCA,A@3,Mkt,14.323232323232327
+GPT-5.5,ExpeL-RCA,A@3,OB,15.38989898989899
+GPT-5.5,ExpeL-RCA,A@3,SS,15.612121212121213
+GPT-5.5,ExpeL-RCA,A@3,TT,17.389898989898988
+GPT-5.5,ExpeL-RCA,Avg,Tel,6.876000000000002
+GPT-5.5,ExpeL-RCA,Avg,Bank,6.016000000000001
+GPT-5.5,ExpeL-RCA,Avg,Mkt,4.996
+GPT-5.5,ExpeL-RCA,Avg,OB,8.364
+GPT-5.5,ExpeL-RCA,Avg,SS,7.824000000000001
+GPT-5.5,ExpeL-RCA,Avg,TT,7.6240000000000006
+Claude Sonnet 4.6,Raw-history,A@1,Tel,10.914285714285715
+Claude Sonnet 4.6,Raw-history,A@1,Bank,8.654545454545456
+Claude Sonnet 4.6,Raw-history,A@1,Mkt,11.16883116883117
+Claude Sonnet 4.6,Raw-history,A@1,OB,11.257720057720057
+Claude Sonnet 4.6,Raw-history,A@1,SS,10.813275613275612
+Claude Sonnet 4.6,Raw-history,A@1,TT,9.035497835497836
+Claude Sonnet 4.6,Raw-history,A@3,Tel,12.825396825396828
+Claude Sonnet 4.6,Raw-history,A@3,Bank,12.202020202020204
+Claude Sonnet 4.6,Raw-history,A@3,Mkt,10.582972582972587
+Claude Sonnet 4.6,Raw-history,A@3,OB,10.805194805194807
+Claude Sonnet 4.6,Raw-history,A@3,SS,10.805194805194807
+Claude Sonnet 4.6,Raw-history,A@3,TT,12.360750360750362
+Claude Sonnet 4.6,Raw-history,Avg,Tel,4.7520000000000024
+Claude Sonnet 4.6,Raw-history,Avg,Bank,4.272000000000001
+Claude Sonnet 4.6,Raw-history,Avg,Mkt,3.7800000000000025
+Claude Sonnet 4.6,Raw-history,Avg,OB,5.712000000000003
+Claude Sonnet 4.6,Raw-history,Avg,SS,5.396000000000003
+Claude Sonnet 4.6,Raw-history,Avg,TT,6.108000000000003
+Claude Sonnet 4.6,Persistent-memory,A@1,Tel,18.615873015873017
+Claude Sonnet 4.6,Persistent-memory,A@1,Bank,13.4989898989899
+Claude Sonnet 4.6,Persistent-memory,A@1,Mkt,17.137085137085137
+Claude Sonnet 4.6,Persistent-memory,A@1,OB,17.403751803751803
+Claude Sonnet 4.6,Persistent-memory,A@1,SS,17.625974025974028
+Claude Sonnet 4.6,Persistent-memory,A@1,TT,16.07041847041847
+Claude Sonnet 4.6,Persistent-memory,A@3,Tel,19.05714285714286
+Claude Sonnet 4.6,Persistent-memory,A@3,Bank,13.563636363636368
+Claude Sonnet 4.6,Persistent-memory,A@3,Mkt,14.220779220779226
+Claude Sonnet 4.6,Persistent-memory,A@3,OB,16.087445887445888
+Claude Sonnet 4.6,Persistent-memory,A@3,SS,17.198556998557002
+Claude Sonnet 4.6,Persistent-memory,A@3,TT,16.976334776334777
+Claude Sonnet 4.6,Persistent-memory,Avg,Tel,10.98
+Claude Sonnet 4.6,Persistent-memory,Avg,Bank,8.564000000000002
+Claude Sonnet 4.6,Persistent-memory,Avg,Mkt,8.856000000000003
+Claude Sonnet 4.6,Persistent-memory,Avg,OB,11.116000000000003
+Claude Sonnet 4.6,Persistent-memory,Avg,SS,11.304000000000002
+Claude Sonnet 4.6,Persistent-memory,Avg,TT,11.98
+Claude Sonnet 4.6,ExpeL-RCA,A@1,Tel,12.850793650793653
+Claude Sonnet 4.6,ExpeL-RCA,A@1,Bank,10.513131313131314
+Claude Sonnet 4.6,ExpeL-RCA,A@1,Mkt,11.40836940836941
+Claude Sonnet 4.6,ExpeL-RCA,A@1,OB,11.941702741702743
+Claude Sonnet 4.6,ExpeL-RCA,A@1,SS,12.60836940836941
+Claude Sonnet 4.6,ExpeL-RCA,A@1,TT,10.386147186147188
+Claude Sonnet 4.6,ExpeL-RCA,A@3,Tel,14.965079365079367
+Claude Sonnet 4.6,ExpeL-RCA,A@3,Bank,11.458585858585858
+Claude Sonnet 4.6,ExpeL-RCA,A@3,Mkt,10.334776334776336
+Claude Sonnet 4.6,ExpeL-RCA,A@3,OB,12.379220779220779
+Claude Sonnet 4.6,ExpeL-RCA,A@3,SS,11.490331890331891
+Claude Sonnet 4.6,ExpeL-RCA,A@3,TT,12.379220779220779
+Claude Sonnet 4.6,ExpeL-RCA,Avg,Tel,6.700000000000003
+Claude Sonnet 4.6,ExpeL-RCA,Avg,Bank,5.556000000000001
+Claude Sonnet 4.6,ExpeL-RCA,Avg,Mkt,4.396000000000002
+Claude Sonnet 4.6,ExpeL-RCA,Avg,OB,6.452000000000001
+Claude Sonnet 4.6,ExpeL-RCA,Avg,SS,6.944000000000001
+Claude Sonnet 4.6,ExpeL-RCA,Avg,TT,6.532000000000001
+GLM-5.2,Raw-history,A@1,Tel,5.434920634920637
+GLM-5.2,Raw-history,A@1,Bank,7.8505050505050535
+GLM-5.2,Raw-history,A@1,Mkt,7.240981240981244
+GLM-5.2,Raw-history,A@1,OB,8.485425685425687
+GLM-5.2,Raw-history,A@1,SS,6.9298701298701335
+GLM-5.2,Raw-history,A@1,TT,7.596536796536799
+GLM-5.2,Raw-history,A@3,Tel,0.9015873015873025
+GLM-5.2,Raw-history,A@3,Bank,0.4080808080808083
+GLM-5.2,Raw-history,A@3,Mkt,0.33189033189033307
+GLM-5.2,Raw-history,A@3,OB,1.0430014430014443
+GLM-5.2,Raw-history,A@3,SS,1.9318903318903318
+GLM-5.2,Raw-history,A@3,TT,1.709668109668111
+GLM-5.2,Raw-history,Avg,Tel,0.652000000000001
+GLM-5.2,Raw-history,Avg,Bank,1.0880000000000005
+GLM-5.2,Raw-history,Avg,Mkt,0.644000000000001
+GLM-5.2,Raw-history,Avg,OB,1.8399999999999999
+GLM-5.2,Raw-history,Avg,SS,2.212000000000001
+GLM-5.2,Raw-history,Avg,TT,2.1440000000000006
+GLM-5.2,Persistent-memory,A@1,Tel,14.079365079365084
+GLM-5.2,Persistent-memory,A@1,Bank,14.949494949494953
+GLM-5.2,Persistent-memory,A@1,Mkt,16.806637806637813
+GLM-5.2,Persistent-memory,A@1,OB,15.917748917748918
+GLM-5.2,Persistent-memory,A@1,SS,15.251082251082256
+GLM-5.2,Persistent-memory,A@1,TT,17.02886002886003
+GLM-5.2,Persistent-memory,A@3,Tel,7.949206349206349
+GLM-5.2,Persistent-memory,A@3,Bank,5.7414141414141415
+GLM-5.2,Persistent-memory,A@3,Mkt,6.712842712842713
+GLM-5.2,Persistent-memory,A@3,OB,5.646176046176045
+GLM-5.2,Persistent-memory,A@3,SS,8.312842712842714
+GLM-5.2,Persistent-memory,A@3,TT,7.201731601731604
+GLM-5.2,Persistent-memory,Avg,Tel,4.184000000000001
+GLM-5.2,Persistent-memory,Avg,Bank,4.456000000000001
+GLM-5.2,Persistent-memory,Avg,Mkt,3.808000000000001
+GLM-5.2,Persistent-memory,Avg,OB,5.368
+GLM-5.2,Persistent-memory,Avg,SS,5.912000000000001
+GLM-5.2,Persistent-memory,Avg,TT,5.632
+GLM-5.2,ExpeL-RCA,A@1,Tel,6.168253968253971
+GLM-5.2,ExpeL-RCA,A@1,Bank,7.220202020202025
+GLM-5.2,ExpeL-RCA,A@1,Mkt,7.210678210678215
+GLM-5.2,ExpeL-RCA,A@1,OB,8.18845598845599
+GLM-5.2,ExpeL-RCA,A@1,SS,8.632900432900437
+GLM-5.2,ExpeL-RCA,A@1,TT,7.9662337662337706
+GLM-5.2,ExpeL-RCA,A@3,Tel,1.9142857142857153
+GLM-5.2,ExpeL-RCA,A@3,Bank,0.47272727272727266
+GLM-5.2,ExpeL-RCA,A@3,Mkt,-0.6796536796536788
+GLM-5.2,ExpeL-RCA,A@3,OB,0.29812409812409796
+GLM-5.2,ExpeL-RCA,A@3,SS,2.520346320346321
+GLM-5.2,ExpeL-RCA,A@3,TT,1.4092352092352098
+GLM-5.2,ExpeL-RCA,Avg,Tel,1.6200000000000014
+GLM-5.2,ExpeL-RCA,Avg,Bank,1.540000000000002
+GLM-5.2,ExpeL-RCA,Avg,Mkt,1.3640000000000017
+GLM-5.2,ExpeL-RCA,Avg,OB,2.6560000000000006
+GLM-5.2,ExpeL-RCA,Avg,SS,2.940000000000001
+GLM-5.2,ExpeL-RCA,Avg,TT,2.880000000000001
+DeepSeek-V4,Raw-history,A@1,Tel,10.168253968253968
+DeepSeek-V4,Raw-history,A@1,Bank,10.492929292929292
+DeepSeek-V4,Raw-history,A@1,Mkt,9.816738816738816
+DeepSeek-V4,Raw-history,A@1,OB,9.905627705627705
+DeepSeek-V4,Raw-history,A@1,SS,9.683405483405483
+DeepSeek-V4,Raw-history,A@1,TT,11.683405483405483
+DeepSeek-V4,Raw-history,A@3,Tel,6.244444444444445
+DeepSeek-V4,Raw-history,A@3,Bank,6.698989898989902
+DeepSeek-V4,Raw-history,A@3,Mkt,6.2323232323232345
+DeepSeek-V4,Raw-history,A@3,OB,7.2545454545454575
+DeepSeek-V4,Raw-history,A@3,SS,5.032323232323234
+DeepSeek-V4,Raw-history,A@3,TT,7.032323232323233
+DeepSeek-V4,Raw-history,Avg,Tel,3.524000000000001
+DeepSeek-V4,Raw-history,Avg,Bank,4.176
+DeepSeek-V4,Raw-history,Avg,Mkt,3.6640000000000006
+DeepSeek-V4,Raw-history,Avg,OB,5.332000000000001
+DeepSeek-V4,Raw-history,Avg,SS,4.1080000000000005
+DeepSeek-V4,Raw-history,Avg,TT,4.576
+DeepSeek-V4,Persistent-memory,A@1,Tel,15.104761904761904
+DeepSeek-V4,Persistent-memory,A@1,Bank,14.169696969696968
+DeepSeek-V4,Persistent-memory,A@1,Mkt,16.207792207792206
+DeepSeek-V4,Persistent-memory,A@1,OB,16.963347763347763
+DeepSeek-V4,Persistent-memory,A@1,SS,15.63001443001443
+DeepSeek-V4,Persistent-memory,A@1,TT,15.630014430014427
+DeepSeek-V4,Persistent-memory,A@3,Tel,11.825396825396826
+DeepSeek-V4,Persistent-memory,A@3,Bank,11.292929292929292
+DeepSeek-V4,Persistent-memory,A@3,Mkt,11.340548340548338
+DeepSeek-V4,Persistent-memory,A@3,OB,12.451659451659452
+DeepSeek-V4,Persistent-memory,A@3,SS,11.118326118326118
+DeepSeek-V4,Persistent-memory,A@3,TT,12.007215007215008
+DeepSeek-V4,Persistent-memory,Avg,Tel,7.924000000000001
+DeepSeek-V4,Persistent-memory,Avg,Bank,8.320000000000002
+DeepSeek-V4,Persistent-memory,Avg,Mkt,8.3
+DeepSeek-V4,Persistent-memory,Avg,OB,10.332
+DeepSeek-V4,Persistent-memory,Avg,SS,9.7
+DeepSeek-V4,Persistent-memory,Avg,TT,9.244
+DeepSeek-V4,ExpeL-RCA,A@1,Tel,11.574603174603174
+DeepSeek-V4,ExpeL-RCA,A@1,Bank,9.288888888888888
+DeepSeek-V4,ExpeL-RCA,A@1,Mkt,9.84126984126984
+DeepSeek-V4,ExpeL-RCA,A@1,OB,10.24126984126984
+DeepSeek-V4,ExpeL-RCA,A@1,SS,8.463492063492064
+DeepSeek-V4,ExpeL-RCA,A@1,TT,8.463492063492064
+DeepSeek-V4,ExpeL-RCA,A@3,Tel,6.501587301587305
+DeepSeek-V4,ExpeL-RCA,A@3,Bank,4.917171717171722
+DeepSeek-V4,ExpeL-RCA,A@3,Mkt,3.907647907647912
+DeepSeek-V4,ExpeL-RCA,A@3,OB,5.329870129870135
+DeepSeek-V4,ExpeL-RCA,A@3,SS,4.218759018759021
+DeepSeek-V4,ExpeL-RCA,A@3,TT,3.996536796536799
+DeepSeek-V4,ExpeL-RCA,Avg,Tel,4.440000000000001
+DeepSeek-V4,ExpeL-RCA,Avg,Bank,4.064
+DeepSeek-V4,ExpeL-RCA,Avg,Mkt,4.028000000000001
+DeepSeek-V4,ExpeL-RCA,Avg,OB,5.484
+DeepSeek-V4,ExpeL-RCA,Avg,SS,4.28
+DeepSeek-V4,ExpeL-RCA,Avg,TT,4.484

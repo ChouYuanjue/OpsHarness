@@ -1,0 +1,57 @@
+{
+  "provenance": "SYNTHETIC EXAMPLE ONLY",
+  "records": [
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "novelty-seen",
+      "query_id": "query-novelty-seen",
+      "fault_family": "CPU",
+      "fault_template": "cpu-template-a",
+      "start": "2026-01-02T16:00:00Z",
+      "end": "2026-01-02T16:10:00Z",
+      "resolved_at": "2026-01-02T16:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T16:00:00+00:00 and 2026-01-02T16:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "novelty-template",
+      "query_id": "query-novelty-template",
+      "fault_family": "CPU",
+      "fault_template": "cpu-template-b",
+      "start": "2026-01-02T17:00:00Z",
+      "end": "2026-01-02T17:10:00Z",
+      "resolved_at": "2026-01-02T17:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T17:00:00+00:00 and 2026-01-02T17:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "novelty-family",
+      "query_id": "query-novelty-family",
+      "fault_family": "LOSS",
+      "fault_template": "loss-template-a",
+      "start": "2026-01-02T18:00:00Z",
+      "end": "2026-01-02T18:10:00Z",
+      "resolved_at": "2026-01-02T18:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T18:00:00+00:00 and 2026-01-02T18:10:00+00:00."
+    },
+    {
+      "dataset": "SYNTHETIC",
+      "system": "demo",
+      "incident_id": "novelty-family",
+      "query_id": "query-novelty-family-second",
+      "fault_family": "LOSS",
+      "fault_template": "loss-template-a",
+      "start": "2026-01-02T18:00:00Z",
+      "end": "2026-01-02T18:10:00Z",
+      "resolved_at": "2026-01-02T18:30:00Z",
+      "status": "resolved",
+      "task": "Investigate elevated latency between 2026-01-02T18:00:00+00:00 and 2026-01-02T18:10:00+00:00. Identify the affected service."
+    }
+  ]
+}

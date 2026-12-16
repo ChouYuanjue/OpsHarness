@@ -1,0 +1,474 @@
+# 脱敏示例：使用前请按本机目录更新 dataset.path 与 external_knowledge_paths。
+dataset:
+  name: rcaeval-ob
+  path: /path/to/datasets/RCAEval-OpsHarness/RCAEval-V2-Data/ob
+  organization: case_based
+  format: mixed
+  description: RCAEval Online Boutique / Hipster Shop microservice fault dataset. The root contains 90 incident directories, each with metrics.json, logs.csv, and traces.csv. Root-level query.csv maps query indexes to incident directories and contains instructions, not telemetry.
+  external_knowledge_paths:
+  - /path/to/knowledge/RCAEval/ob.md
+time:
+  timezone: UTC raw telemetry; RCAEval output labels use UTC+8 display time
+  timestamp_unit: mixed
+  time_range:
+  - '2024-01-15T17:30:22+00:00'
+  - '2024-02-21T04:31:01+00:00'
+  raw_time_range:
+    metrics_seconds:
+    - 1705339822
+    - 1708489861
+    logs_seconds:
+    - 1705339822
+    - 1708489861
+    traces_milliseconds_sample_first_5_cases:
+    - 1705353846065
+    - 1708475399561
+  source_units:
+    metrics: s
+    logs: s
+    traces_startTimeMillis: ms
+    traces_startTime: us
+    traces_duration: us
+entities:
+  description: Business components are Online Boutique microservices. Metrics also include non-business telemetry components such as frontend-external, frontend-check, istio-init, InboundPassthroughClusterIpv4, and PassthroughCluster. Keep those signals for symptom analysis but exclude them from root-cause component candidates. In traces, frontend appears as frontendservice and should be normalized to frontend before cross-source comparison.
+  types:
+    incident:
+      description: Case partition directory.
+      id_col: null
+      values:
+      - RCAEval-Incident-001
+      - RCAEval-Incident-002
+      - RCAEval-Incident-003
+      - RCAEval-Incident-004
+      - RCAEval-Incident-005
+      - RCAEval-Incident-006
+      - RCAEval-Incident-007
+      - RCAEval-Incident-008
+      - RCAEval-Incident-009
+      - RCAEval-Incident-010
+      - RCAEval-Incident-011
+      - RCAEval-Incident-012
+      - RCAEval-Incident-013
+      - RCAEval-Incident-014
+      - RCAEval-Incident-015
+      - RCAEval-Incident-016
+      - RCAEval-Incident-017
+      - RCAEval-Incident-018
+      - RCAEval-Incident-019
+      - RCAEval-Incident-020
+      - RCAEval-Incident-021
+      - RCAEval-Incident-022
+      - RCAEval-Incident-023
+      - RCAEval-Incident-024
+      - RCAEval-Incident-025
+      - RCAEval-Incident-026
+      - RCAEval-Incident-027
+      - RCAEval-Incident-028
+      - RCAEval-Incident-029
+      - RCAEval-Incident-030
+      - RCAEval-Incident-031
+      - RCAEval-Incident-032
+      - RCAEval-Incident-033
+      - RCAEval-Incident-034
+      - RCAEval-Incident-035
+      - RCAEval-Incident-036
+      - RCAEval-Incident-037
+      - RCAEval-Incident-038
+      - RCAEval-Incident-039
+      - RCAEval-Incident-040
+      - RCAEval-Incident-041
+      - RCAEval-Incident-042
+      - RCAEval-Incident-043
+      - RCAEval-Incident-044
+      - RCAEval-Incident-045
+      - RCAEval-Incident-046
+      - RCAEval-Incident-047
+      - RCAEval-Incident-048
+      - RCAEval-Incident-049
+      - RCAEval-Incident-050
+      - RCAEval-Incident-051
+      - RCAEval-Incident-052
+      - RCAEval-Incident-053
+      - RCAEval-Incident-054
+      - RCAEval-Incident-055
+      - RCAEval-Incident-056
+      - RCAEval-Incident-057
+      - RCAEval-Incident-058
+      - RCAEval-Incident-059
+      - RCAEval-Incident-060
+      - RCAEval-Incident-061
+      - RCAEval-Incident-062
+      - RCAEval-Incident-063
+      - RCAEval-Incident-064
+      - RCAEval-Incident-065
+      - RCAEval-Incident-066
+      - RCAEval-Incident-067
+      - RCAEval-Incident-068
+      - RCAEval-Incident-069
+      - RCAEval-Incident-070
+      - RCAEval-Incident-071
+      - RCAEval-Incident-072
+      - RCAEval-Incident-073
+      - RCAEval-Incident-074
+      - RCAEval-Incident-075
+      - RCAEval-Incident-076
+      - RCAEval-Incident-077
+      - RCAEval-Incident-078
+      - RCAEval-Incident-079
+      - RCAEval-Incident-080
+      - RCAEval-Incident-081
+      - RCAEval-Incident-082
+      - RCAEval-Incident-083
+      - RCAEval-Incident-084
+      - RCAEval-Incident-085
+      - RCAEval-Incident-086
+      - RCAEval-Incident-087
+      - RCAEval-Incident-088
+      - RCAEval-Incident-089
+      - RCAEval-Incident-090
+    service:
+      description: Canonical Online Boutique business microservice root-cause component.
+      id_col: cmdb_id
+      values: &id001
+      - adservice
+      - cartservice
+      - checkoutservice
+      - currencyservice
+      - emailservice
+      - frontend
+      - paymentservice
+      - productcatalogservice
+      - recommendationservice
+      - redis
+      - shippingservice
+    telemetry_component:
+      description: All component prefixes observed in metric keys, including non-RCA infrastructure signals.
+      id_col: cmdb_id
+      values:
+      - InboundPassthroughClusterIpv4
+      - PassthroughCluster
+      - adservice
+      - cartservice
+      - checkoutservice
+      - currencyservice
+      - emailservice
+      - frontend
+      - frontend-check
+      - frontend-external
+      - istio-init
+      - paymentservice
+      - productcatalogservice
+      - recommendationservice
+      - redis
+      - shippingservice
+    log_container:
+      description: Application container names observed in logs.csv.
+      id_col: container_name
+      values: *id001
+    trace_service:
+      description: Trace serviceName values sampled from the first five cases; normalize frontendservice to frontend.
+      id_col: serviceName
+      values:
+      - checkoutservice
+      - currencyservice
+      - emailservice
+      - frontendservice
+      - paymentservice
+      - productcatalogservice
+      - recommendationservice
+sources:
+  metrics:
+    available: true
+    file_pattern: RCAEval-Incident-*/metrics.json
+    format: json
+    description: Per-incident metric series. metrics.json is a JSON object whose keys are metric names. Each value is a list of [timestamp, value] pairs. Normalize this to long rows with timestamp, cmdb_id, kpi_name, and value. cmdb_id is parsed from the metric key prefix before the final underscore.
+    columns:
+    - metric_key
+    - series[][0]
+    - series[][1]
+    schema:
+      timestamp: series[][0]
+      entity:
+        service: metric_key prefix before final underscore
+        telemetry_component: metric_key prefix before final underscore
+      metric_name: metric_key
+      metric_value: series[][1]
+    normalized_schema:
+      timestamp: timestamp
+      entity:
+        service: cmdb_id
+        telemetry_component: cmdb_id
+      metric_name: kpi_name
+      metric_value: value
+    sampling_interval: 1s
+    layout:
+      partition: one metrics.json per incident directory
+      row_count_per_metric_series: 26 to 1441 points observed
+      sample_raw_entry:
+        metric_key: adservice_cpu
+        first_point:
+        - 1705353846
+        - 0.6850227764229574
+        normalized_row:
+          timestamp: 1705353846
+          cmdb_id: adservice
+          kpi_name: adservice_cpu
+          value: 0.6850227764229574
+    categories:
+      cpu:
+      - adservice_cpu
+      - cartservice_cpu
+      - checkoutservice_cpu
+      - currencyservice_cpu
+      - emailservice_cpu
+      - frontend_cpu
+      - paymentservice_cpu
+      - productcatalogservice_cpu
+      - recommendationservice_cpu
+      - redis_cpu
+      - shippingservice_cpu
+      diskio:
+      - adservice_diskio
+      - cartservice_diskio
+      - checkoutservice_diskio
+      - currencyservice_diskio
+      - emailservice_diskio
+      - frontend_diskio
+      - paymentservice_diskio
+      - productcatalogservice_diskio
+      - recommendationservice_diskio
+      - redis_diskio
+      error:
+      - adservice_error
+      - cartservice_error
+      - currencyservice_error
+      - frontend-external_error
+      - frontend_error
+      - productcatalogservice_error
+      latency-50:
+      - adservice_latency-50
+      - cartservice_latency-50
+      - checkoutservice_latency-50
+      - currencyservice_latency-50
+      - emailservice_latency-50
+      - frontend_latency-50
+      - paymentservice_latency-50
+      - productcatalogservice_latency-50
+      - recommendationservice_latency-50
+      - shippingservice_latency-50
+      latency-90:
+      - adservice_latency-90
+      - cartservice_latency-90
+      - checkoutservice_latency-90
+      - currencyservice_latency-90
+      - emailservice_latency-90
+      - frontend_latency-90
+      - paymentservice_latency-90
+      - productcatalogservice_latency-90
+      - recommendationservice_latency-90
+      - shippingservice_latency-90
+      mem:
+      - adservice_mem
+      - cartservice_mem
+      - checkoutservice_mem
+      - currencyservice_mem
+      - emailservice_mem
+      - frontend-check_mem
+      - frontend_mem
+      - istio-init_mem
+      - paymentservice_mem
+      - productcatalogservice_mem
+      - recommendationservice_mem
+      - redis_mem
+      - shippingservice_mem
+      socket:
+      - adservice_socket
+      - cartservice_socket
+      - checkoutservice_socket
+      - currencyservice_socket
+      - emailservice_socket
+      - frontend-check_socket
+      - frontend_socket
+      - istio-init_socket
+      - paymentservice_socket
+      - productcatalogservice_socket
+      - recommendationservice_socket
+      - redis_socket
+      - shippingservice_socket
+      workload:
+      - InboundPassthroughClusterIpv4_workload
+      - PassthroughCluster_workload
+      - adservice_workload
+      - cartservice_workload
+      - checkoutservice_workload
+      - currencyservice_workload
+      - emailservice_workload
+      - frontend-external_workload
+      - frontend_workload
+      - paymentservice_workload
+      - productcatalogservice_workload
+      - recommendationservice_workload
+      - shippingservice_workload
+  logs:
+    available: true
+    file_pattern: RCAEval-Incident-*/logs.csv
+    format: csv
+    description: Per-incident application logs. timestamp is Unix seconds; container_name is the service container; message is the log text. Full dataset scan observed 15,053,223 log rows, so diagnosis should read only the incident partition or overlapping time-window rows.
+    columns:
+    - timestamp
+    - container_name
+    - message
+    schema:
+      timestamp: timestamp
+      entity:
+        service: container_name
+        log_container: container_name
+      message: message
+      level: null
+      template: null
+      trace_id: null
+    sample_row:
+      timestamp: 1705353846
+      container_name: currencyservice
+      message: conversion request successful
+  traces:
+    available: true
+    file_pattern: RCAEval-Incident-*/traces.csv
+    format: csv
+    description: Per-incident distributed traces. startTimeMillis is Unix milliseconds; startTime is higher-resolution Unix microseconds; duration is observed in microseconds. serviceName is the span service. frontend spans use frontendservice and must be normalized to frontend. Trace files total about 6.3 GB; avoid all-case scans.
+    columns:
+    - time
+    - traceID
+    - spanID
+    - serviceName
+    - methodName
+    - operationName
+    - startTimeMillis
+    - startTime
+    - duration
+    - statusCode
+    - parentSpanID
+    schema:
+      trace_id: traceID
+      span_id: spanID
+      parent_span_id: parentSpanID
+      timestamp: startTimeMillis
+      duration: duration
+      entity:
+        service: serviceName
+        trace_service: serviceName
+      operation: operationName
+      method: methodName
+      status: statusCode
+    normalization:
+      serviceName:
+        frontendservice: frontend
+    sample_row:
+      time: '21:24'
+      traceID: 46d5d1e1fc25a09db4a81d4d105cee3d
+      spanID: de79080386c4c5c3
+      serviceName: currencyservice
+      methodName: Convert
+      operationName: grpc.hipstershop.CurrencyService/Convert
+      startTimeMillis: 1705353846065
+      startTime: 1705353846065999
+      duration: 186
+      statusCode: 0.0
+      parentSpanID: 433c41ba31b519dd
+extra_sources:
+  query_index:
+    available: true
+    file_pattern: query.csv
+    format: csv
+    description: Root-level query index with query_index, incident, and instruction columns.
+    access_policy: metadata_only
+    columns:
+    - query_index
+    - incident
+    - instruction
+    schema:
+      query_id: query_index
+      incident: incident
+      instruction: instruction
+  setup_metadata:
+    available: true
+    file_pattern: opsharness_setup.json
+    format: json
+    description: Dataset setup metadata shipped with this copy of the dataset.
+    access_policy: normal
+    columns: []
+    schema: {}
+  labels:
+    available: false
+    file_pattern: null
+    format: unknown
+    description: No label source was part of the observed telemetry layout. Labels, if supplied elsewhere, are evaluation-only and must not be used during diagnosis.
+    access_policy: evaluation_only
+    columns: []
+    schema: {}
+stats:
+  num_cases: 90
+  num_entities:
+    service: 11
+    telemetry_component: 16
+    log_container: 11
+    trace_service_sample_first_5_cases: 7
+  num_metrics: 86
+  total_file_sizes_bytes:
+    metrics_json: 461068018
+    logs_csv: 961686366
+    traces_csv: 6296835235
+possible_root_cause_components: *id001
+possible_root_cause_reasons:
+- cpu
+- delay
+- disk
+- loss
+- mem
+- socket
+domain_context:
+  scenario: e-commerce
+  architecture: microservice
+  topology_description: Google Online Boutique / Hipster Shop. frontend is the user-facing service and calls adservice, cartservice, checkoutservice, currencyservice, productcatalogservice, recommendationservice, and shippingservice. checkoutservice calls paymentservice, emailservice, shippingservice, and cartservice. redis is the stateful cache backing cartservice. Some telemetry includes frontend-external load-generator and infrastructure/sidecar signals.
+  characteristics:
+  - Multi-service e-commerce request flow.
+  - Root-cause reason labels use cpu, delay, disk, loss, mem, and socket.
+  - Raw telemetry timestamps are Unix seconds for metrics/logs and milliseconds for traces.
+  - RCAEval output datetime convention is UTC+8.
+  - frontend-external and infrastructure telemetry components are symptom context, not root-cause candidates.
+notes: Use canonical component names in possible_root_cause_components. Normalize common reason wording as CPU saturation -> cpu, network latency -> delay, disk I/O -> disk, packet loss -> loss, memory/OOM -> mem, and socket error -> socket. During diagnosis, prefer the component whose own resource/fault metric changes earliest and explains downstream latency, error, or trace duration propagation. For metrics, parse component names from metric keys by splitting at the final underscore; do not split latency-50 or latency-90 at the hyphen.
+quality:
+  known_missing_sources: []
+  known_issues:
+  - metrics.json is a JSON metric-series dictionary, not a row-oriented table.
+  - 'Metric keys include non-RCA components: frontend-external, frontend-check, istio-init, InboundPassthroughClusterIpv4, and PassthroughCluster.'
+  - Socket metrics are often near-constant and should be treated cautiously.
+  - Some diskio metrics are constant or low-information in many cases.
+  - Trace files are large; use incident partition and time-window filtering.
+  noise_metrics:
+  - frontend_socket
+  - frontend-external_workload
+  - InboundPassthroughClusterIpv4_workload
+  - PassthroughCluster_workload
+  constant_metrics:
+  - adservice_socket
+  - cartservice_socket
+  - checkoutservice_socket
+  - currencyservice_socket
+  - emailservice_socket
+  - paymentservice_socket
+  - productcatalogservice_socket
+  - redis_socket
+  - shippingservice_socket
+  - recommendationservice_socket
+  - frontend-check_socket
+  - istio-init_socket
+  - emailservice_diskio
+  - recommendationservice_diskio
+tool_hints:
+  robust_scorer:
+    description: Good default for metric shifts after normalizing metrics.json to long rows.
+    parameters: {}
+  weighted_voting:
+    description: Combine early resource metrics with downstream latency/error/trace symptoms.
+    parameters: {}

@@ -1,0 +1,13 @@
+{
+  "source": "Sample efficiency.md",
+  "source_sha256": "84555850ca3c8602790fe4e1b1a7b25e981242fcbdb45c6575c05ca9087f77b6",
+  "clarification_date": "2026-11-10",
+  "OpenRCA_author_clarification": "Three datasets sampled evenly.",
+  "OpenRCA_interpretation_used": "History sizes are totals across the three systems with balanced allocation: 0/6/12/18/24 records per system.",
+  "RCAEval_unit": "0/18/36/54/72 per system",
+  "source_validation_counts": "The RCAEval sensitivity protocol uses 10 source plus 8 verification records per increment, and 30 plus 24 at size 54. OpenRCA retains its total-size axis.",
+  "common_history_axis_valid": false,
+  "cross_benchmark_curve_average_used": false,
+  "benchmark_specific_fixed_test_sets_author_reported": true,
+  "supplied_statistic": "reported_benchmark_A1_means_at_each_history_size"
+}

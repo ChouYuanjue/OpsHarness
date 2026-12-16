@@ -1,0 +1,4 @@
+stage,assumed_stage_token_reduction_pct,total_tokens_saved_per_unit,total_token_reduction_pct,status
+setup,10,677.6859504132232,0.18130762597563402,arithmetic sensitivity only; no claim about preserved accuracy
+evolution,10,7500.0,2.0065447630839985,arithmetic sensitivity only; no claim about preserved accuracy
+verification,10,18600.0,4.9762310124483164,arithmetic sensitivity only; no claim about preserved accuracy

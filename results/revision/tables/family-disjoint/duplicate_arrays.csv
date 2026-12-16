@@ -1,0 +1,5 @@
+denominator,counts,cells
+90,"[59, 59, 59]","[{""model"": ""GPT-5.5"", ""method"": ""ExpeL-RCA"", ""dataset"": ""RCAEval"", ""fold"": ""B""}, {""model"": ""GLM-5.2"", ""method"": ""Full"", ""dataset"": ""RCAEval"", ""fold"": ""A""}]"
+90,"[45, 47, 45]","[{""model"": ""GLM-5.2"", ""method"": ""no-evolve"", ""dataset"": ""RCAEval"", ""fold"": ""A""}, {""model"": ""DeepSeek-V4"", ""method"": ""Full"", ""dataset"": ""RCAEval"", ""fold"": ""B""}]"
+90,"[52, 52, 54]","[{""model"": ""GLM-5.2"", ""method"": ""Raw-history"", ""dataset"": ""RCAEval"", ""fold"": ""C""}, {""model"": ""GLM-5.2"", ""method"": ""ExpeL-RCA"", ""dataset"": ""RCAEval"", ""fold"": ""B""}]"
+90,"[33, 31, 34]","[{""model"": ""DeepSeek-V4"", ""method"": ""no-evolve"", ""dataset"": ""RCAEval"", ""fold"": ""A""}, {""model"": ""DeepSeek-V4"", ""method"": ""no-evolve"", ""dataset"": ""RCAEval"", ""fold"": ""C""}]"

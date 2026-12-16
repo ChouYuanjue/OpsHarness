@@ -1,0 +1,418 @@
+# 脱敏示例：使用前请按本机目录更新 dataset.path 与 external_knowledge_paths。
+# OpsHarness Dataset Profile - OpenRCA Telecom Telemetry
+
+dataset:
+  name: "openrca-telecom-telemetry"
+  path: "/path/to/datasets/OpenRCA/Telecom/telemetry"
+  organization: "time_series"
+  format: "csv"
+  description: >
+    OpenRCA Telecom telemetry dataset scoped to the telemetry directory only.
+    Data is partitioned by Asia/Shanghai local date directories such as
+    2020_04_20. Each date partition contains metric CSV files and a large
+    trace/span CSV file.
+  external_knowledge_paths:
+    - "/path/to/knowledge/OpenRCA/telecom.md"
+
+time:
+  timezone: "Asia/Shanghai"
+  timestamp_unit: "ms"
+  time_range:
+    - "2020-04-11 00:00:00+08:00"
+    - "2020-05-31 05:59:59+08:00"
+  source_units:
+    metrics: "ms"
+    traces: "ms"
+  date_partitions:
+    - "2020_04_11"
+    - "2020_04_20"
+    - "2020_04_21"
+    - "2020_04_22"
+    - "2020_04_23"
+    - "2020_05_22"
+    - "2020_05_23"
+    - "2020_05_24"
+    - "2020_05_25"
+    - "2020_05_26"
+    - "2020_05_27"
+    - "2020_05_28"
+    - "2020_05_29"
+    - "2020_05_30"
+    - "2020_05_31"
+
+entities:
+  description: >
+    Metric entities are identified mostly by cmdb_id prefixes: db_* database
+    instances in metric_service.csv, docker_* containers in metric_container.csv,
+    os_* hosts/nodes in metric_node.csv, and redis_* Redis instances in
+    metric_middleware.csv. metric_app.csv uses serviceName and currently exposes
+    osb_001. trace_span.csv uses cmdb_id for the container that emitted a span,
+    dsName for the downstream database/service target, and serviceName is often
+    blank in sampled JDBC spans.
+  types:
+    database:
+      description: "Database instance or database dependency target."
+      id_col: "cmdb_id"
+      values:
+        - "db_001"
+        - "db_002"
+        - "db_003"
+        - "db_004"
+        - "db_005"
+        - "db_006"
+        - "db_007"
+        - "db_008"
+        - "db_009"
+        - "db_010"
+        - "db_011"
+        - "db_012"
+        - "db_013"
+    container:
+      description: "Application/container runtime component."
+      id_col: "cmdb_id"
+      values:
+        - "docker_001"
+        - "docker_002"
+        - "docker_003"
+        - "docker_004"
+        - "docker_005"
+        - "docker_006"
+        - "docker_007"
+        - "docker_008"
+    host:
+      description: "Operating-system host or node."
+      id_col: "cmdb_id"
+      values:
+        - "os_001"
+        - "os_002"
+        - "os_003"
+        - "os_004"
+        - "os_005"
+        - "os_006"
+        - "os_007"
+        - "os_008"
+        - "os_009"
+        - "os_010"
+        - "os_011"
+        - "os_012"
+        - "os_013"
+        - "os_014"
+        - "os_015"
+        - "os_016"
+        - "os_017"
+        - "os_018"
+        - "os_019"
+        - "os_020"
+        - "os_021"
+        - "os_022"
+    redis:
+      description: "Redis middleware instance."
+      id_col: "cmdb_id"
+      values:
+        - "redis_001"
+        - "redis_002"
+        - "redis_003"
+        - "redis_004"
+        - "redis_005"
+        - "redis_006"
+        - "redis_007"
+        - "redis_008"
+        - "redis_009"
+        - "redis_010"
+        - "redis_011"
+        - "redis_012"
+    app_service:
+      description: "Application service KPI target from metric_app.csv."
+      id_col: "serviceName"
+      values:
+        - "osb_001"
+
+sources:
+  metrics:
+    available: true
+    file_pattern: "*/metric/*.csv"
+    format: "csv"
+    description: >
+      Metric data has two layouts. metric_service.csv, metric_container.csv,
+      metric_middleware.csv, and metric_node.csv are long-format tables with
+      itemid/name/bomc_id/timestamp/value/cmdb_id columns. metric_app.csv is a
+      small wide-format service KPI table with serviceName, startTime, avg_time,
+      num, succee_num, and succee_rate.
+    columns:
+      - "itemid"
+      - "name"
+      - "bomc_id"
+      - "timestamp"
+      - "value"
+      - "cmdb_id"
+      - "serviceName"
+      - "startTime"
+      - "avg_time"
+      - "num"
+      - "succee_num"
+      - "succee_rate"
+    schema:
+      timestamp: "timestamp"
+      entity:
+        database: "cmdb_id"
+        container: "cmdb_id"
+        host: "cmdb_id"
+        redis: "cmdb_id"
+        app_service: "serviceName"
+      metric_name: "name"
+      metric_value: "value"
+    sampling_interval: "mixed; metric_app is 60s, container/node are commonly 300s, service and middleware are mixed by metric"
+    layout_variants:
+      metric_service:
+        file_pattern: "*/metric/metric_service.csv"
+        layout: "long"
+        entity_type: "database"
+        row_count: 2549996
+        columns: ["itemid", "name", "bomc_id", "timestamp", "value", "cmdb_id"]
+        schema:
+          timestamp: "timestamp"
+          entity: "cmdb_id"
+          metric_name: "name"
+          metric_value: "value"
+        timestamp_unit: "ms"
+      metric_container:
+        file_pattern: "*/metric/metric_container.csv"
+        layout: "long"
+        entity_type: "container"
+        row_count: 356260
+        columns: ["itemid", "name", "bomc_id", "timestamp", "value", "cmdb_id"]
+        schema:
+          timestamp: "timestamp"
+          entity: "cmdb_id"
+          metric_name: "name"
+          metric_value: "value"
+        timestamp_unit: "ms"
+      metric_middleware:
+        file_pattern: "*/metric/metric_middleware.csv"
+        layout: "long"
+        entity_type: "redis"
+        row_count: 1408622
+        columns: ["itemid", "name", "bomc_id", "timestamp", "value", "cmdb_id"]
+        schema:
+          timestamp: "timestamp"
+          entity: "cmdb_id"
+          metric_name: "name"
+          metric_value: "value"
+        timestamp_unit: "ms"
+      metric_node:
+        file_pattern: "*/metric/metric_node.csv"
+        layout: "long"
+        entity_type: "host"
+        row_count: 4280977
+        columns: ["itemid", "name", "bomc_id", "timestamp", "value", "cmdb_id"]
+        schema:
+          timestamp: "timestamp"
+          entity: "cmdb_id"
+          metric_name: "name"
+          metric_value: "value"
+        timestamp_unit: "ms"
+      metric_app:
+        file_pattern: "*/metric/metric_app.csv"
+        layout: "wide"
+        entity_type: "app_service"
+        row_count: 5926
+        columns: ["serviceName", "startTime", "avg_time", "num", "succee_num", "succee_rate"]
+        schema:
+          timestamp: "startTime"
+          entity: "serviceName"
+          metric_columns: ["avg_time", "num", "succee_num", "succee_rate"]
+        timestamp_unit: "ms"
+    categories:
+      application_kpi: ["avg_time", "num", "succee_num", "succee_rate"]
+      cpu_load: ["CPU_Used_Pct", "CPU_free_pct", "CPU_idle_pct", "CPU_iowait_time", "CPU_system_time", "CPU_user_time", "CPU_util_pct", "Processor_load_15_min", "Processor_load_1_min", "Processor_load_5_min", "container_cpu_used", "used_cpu_sys", "used_cpu_user"]
+      memory: ["MEM_Total", "MEM_Used", "MEM_Used_Pct", "MEM_real_util", "Memory_available", "Memory_available_pct", "Memory_free", "Memory_total", "Memory_used", "Memory_used_pct", "Shared_memory", "Swap_used_pct", "container_mem_used", "maxmemory", "mem_fragmentation_ratio", "used_memory", "used_memory_peak", "used_memory_rss"]
+      disk_io: ["Disk_avgqu_sz", "Disk_await", "Disk_io_util", "Disk_rd_ios", "Disk_rd_kbs", "Disk_svctm", "Disk_wr_ios", "Disk_wr_kbs"]
+      network: ["Incoming_network_traffic", "Outgoing_network_traffic", "Received_errors_packets", "Received_packets", "Received_queue", "Send_total", "Sent_errors_packets", "Sent_packets", "instantaneous_input_kbps", "instantaneous_output_kbps", "total_connections_received"]
+      database: ["DbFile_Used_Pct", "DbTime", "Sess_Connect", "tnsping_result_time"]
+      redis: ["Redis_key_count", "connected_clients", "evicted_keys", "expired_keys", "keyspace_hits", "keyspace_misses", "redis_load", "redis_ping", "rejected_connections"]
+      container_runtime: ["Session_pct", "container_fgc", "container_fgct", "container_session_used", "container_thread_idle", "container_thread_running", "container_thread_total", "container_thread_used_pct"]
+
+  logs:
+    available: false
+    file_pattern: null
+    format: null
+    description: "No log files were found under the telemetry root."
+    columns: []
+    schema:
+      timestamp: null
+      entity: {}
+      message: null
+      level: null
+      template: null
+      trace_id: null
+
+  traces:
+    available: true
+    file_pattern: "*/trace/trace_span.csv"
+    format: "csv"
+    description: >
+      Distributed span data. Each date partition has one trace_span.csv file.
+      Files are large, about 0.85-1.24 GB each and about 17 GB total, so diagnosis
+      should read only the date partitions overlapping the requested window and
+      process traces in chunks with selected columns.
+    columns:
+      - "callType"
+      - "startTime"
+      - "elapsedTime"
+      - "success"
+      - "traceId"
+      - "id"
+      - "pid"
+      - "cmdb_id"
+      - "dsName"
+      - "serviceName"
+    schema:
+      trace_id: "traceId"
+      span_id: "id"
+      parent_span_id: "pid"
+      timestamp: "startTime"
+      duration: "elapsedTime"
+      entity:
+        container: "cmdb_id"
+        database: "dsName"
+        app_service: "serviceName"
+      operation: "callType"
+      status: "success"
+
+extra_sources:
+  ground_truth:
+    available: false
+    file_pattern: null
+    format: null
+    description: "No ground-truth file is present under the telemetry root; do not inspect parent dataset labels during diagnosis."
+    access_policy: "inaccessible_to_agent"
+    columns: []
+    schema: {}
+
+stats:
+  num_cases: null
+  num_date_partitions: 15
+  num_entities:
+    database: 13
+    container: 8
+    host: 22
+    redis: 12
+    app_service: 1
+    total_observed: 56
+  num_metrics:
+    metric_service: 47
+    metric_container: 9
+    metric_middleware: 22
+    metric_node: 51
+    metric_app: 4
+    total_observed: 133
+  metric_rows:
+    metric_service: 2549996
+    metric_container: 356260
+    metric_middleware: 1408622
+    metric_node: 4280977
+    metric_app: 5926
+    total_observed: 8601781
+  trace_files:
+    trace_span:
+      count: 15
+      total_bytes: 17048039992
+      min_bytes: 856742763
+      max_bytes: 1238868697
+
+possible_root_cause_components:
+  - "db_001"
+  - "db_002"
+  - "db_003"
+  - "db_004"
+  - "db_005"
+  - "db_006"
+  - "db_007"
+  - "db_008"
+  - "db_009"
+  - "db_010"
+  - "db_011"
+  - "db_012"
+  - "db_013"
+  - "docker_001"
+  - "docker_002"
+  - "docker_003"
+  - "docker_004"
+  - "docker_005"
+  - "docker_006"
+  - "docker_007"
+  - "docker_008"
+  - "os_001"
+  - "os_002"
+  - "os_003"
+  - "os_004"
+  - "os_005"
+  - "os_006"
+  - "os_007"
+  - "os_008"
+  - "os_009"
+  - "os_010"
+  - "os_011"
+  - "os_012"
+  - "os_013"
+  - "os_014"
+  - "os_015"
+  - "os_016"
+  - "os_017"
+  - "os_018"
+  - "os_019"
+  - "os_020"
+  - "os_021"
+  - "os_022"
+  - "osb_001"
+  - "redis_001"
+  - "redis_002"
+  - "redis_003"
+  - "redis_004"
+  - "redis_005"
+  - "redis_006"
+  - "redis_007"
+  - "redis_008"
+  - "redis_009"
+  - "redis_010"
+  - "redis_011"
+  - "redis_012"
+
+possible_root_cause_reasons:
+  - "CPU fault"
+  - "network delay"
+  - "network loss"
+  - "db connection limit"
+  - "db close"
+
+domain_context:
+  scenario: "telecom database system"
+  architecture: "multi-tier service system with application, container, host, database, and Redis telemetry"
+  topology_description: >
+    The provided Telecom notes describe a telecom database system. Metrics expose
+    application KPIs for osb_001, container runtime KPIs for docker_* components,
+    host KPIs for os_* nodes, database KPIs for db_* instances, and Redis
+    middleware KPIs for redis_* instances. Trace spans show JDBC calls from
+    docker_* containers to db_* targets through dsName.
+  characteristics:
+    - "Metrics and traces both use Unix epoch millisecond timestamps."
+    - "Analysis datetimes should use UTC+8 / Asia/Shanghai."
+    - "Root-cause reason labels should use the provided Telecom reason set."
+    - "Trace files are much larger than metric files and require chunked reads."
+
+notes: >
+  Directory names are Asia/Shanghai local dates. Convert diagnosis time windows to
+  epoch milliseconds, open only the overlapping date partition directories, and
+  filter by timestamp/startTime. metric_app.csv uses startTime/serviceName and
+  wide KPI columns; other metric files use timestamp/cmdb_id/name/value. Trace
+  spans use startTime/elapsedTime/traceId/id/pid/cmdb_id/dsName/serviceName.
+  Sampled trace rows are JDBC spans, with cmdb_id as docker_* and dsName as db_*.
+
+quality:
+  known_missing_sources:
+    - "No log source under the telemetry root."
+  known_issues:
+    - "trace_span.csv is GB-scale per date; never read all trace partitions for a small time window."
+    - "metric_app.csv can contain repeated serviceName/startTime rows; aggregate duplicate timestamps rather than assuming uniqueness."
+
+tool_hints: {}
