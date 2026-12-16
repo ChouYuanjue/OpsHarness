@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Codex observability backend.
 
 Locate and parse OpenAI Codex CLI session rollouts into the SAME trajectory dict

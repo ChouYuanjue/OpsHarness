@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Continually edited textual memory, without OpsHarness proposal/gating layers."""
 from __future__ import annotations
 

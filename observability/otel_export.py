@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Convert trajectories to OTLP/JSON traces and push them to Jaeger.
 
 Zero third-party dependencies: the OTLP/JSON payload is hand-built per the

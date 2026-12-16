@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Ground-truth / feedback **reader** for OpsHarness evaluation.
 
 Design note (intentional, per dev_constraints): ground-truth files have **no fixed

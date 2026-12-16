@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """The two evolve gates: evolver's strictly-better vs verifier's non-regression.
 
 Both gate on the aligned headline metric **Top-1 accuracy** (the agent's #1 answer), with

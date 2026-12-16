@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Audit and summarize the author's five-run Markdown export without changing it.
 
 All inferential outputs are conditional on correct measurement, independent runs,

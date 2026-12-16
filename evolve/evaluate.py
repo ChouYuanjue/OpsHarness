@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Build **evaluated trajectories** = trajectory + a sidecar ``label.json``.
 
 A raw trajectory (from observability) carries no feedback. ``/ops-harness:evaluate``

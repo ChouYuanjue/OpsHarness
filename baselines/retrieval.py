@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Deterministic full-pool retrieval with explicit whole-record budgets.
 
 BM25 is the dependency-free option; semantic retrieval uses the upstream ExpeL

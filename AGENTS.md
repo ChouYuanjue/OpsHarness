@@ -90,8 +90,8 @@ trajectory*. The ground-truth / feedback source has **no fixed format** — the 
 **reads it and semantically matches** each trajectory's task to its truth (no parser).
 Scoring itself is **standardized**: the trajectory's rank-keyed JSON answer is graded by
 the vendored `evolve/standard_eval` field-point scorer (`Score = MatchedPoints /
-TotalPoints`, optimal multi-fault assignment, Top-1/3/5) — byte-identical to the
-TestOpsHarness experiment framework, so evolve experiments are directly comparable to it.
+TotalPoints`, optimal multi-fault assignment, Top-1/3/5). The two scoring modules
+match TestOpsHarness byte for byte apart from their file headers.
 These evaluated trajectories are what evolve learns from.
 
 ### 4. Evolve — Learn From Feedback
@@ -228,7 +228,7 @@ cands = rank_candidates(feats, feature_name="metric_max_shift", top_n=20)  # →
 │   ├── evolver.md                #   mine → propose → apply to stage → strictly better on source cases
 │   └── verifier.md               #   maintain verification bed B · gate evolved harness (non-regression) · promote/reject
 ├── evolve/                       # Evaluate/Evolve substrate (stdlib only) — backs /evaluate + /evolve + /apply
-│   ├── standard_eval/            #   VENDORED scorer (evaluation.py + predictions.py, byte-identical to the framework): field-point Score, Top-1/3/5, multi-fault DP, reason normalizers, merge-families
+│   ├── standard_eval/            #   TestOpsHarness scorer (evaluation.py + predictions.py) for field-point Score, Top-1/3/5, multi-fault DP, reason normalizers, merge-families
 │   ├── score.py                  #   thin adapter over standard_eval: dataset→(family,subset); trajectory text → standardized root_causes; score_text = the single ruler
 │   ├── prompting.py              #   build the headless diagnose prompt with the dataset's answer_format.md (reason vocab + rank schema) injected
 │   ├── groundtruth.py            #   ground-truth/feedback READER (no parsing; agent matches semantically)

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Strict JSON utilities for model responses and auditable, atomic state writes."""
 from __future__ import annotations
 

@@ -1,16 +1,18 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Vendored scoring core — the **single ruler** shared with TestOpsHarness.
 
-``evaluation.py`` and ``predictions.py`` in this package are copied **verbatim** from
-the standardized experiment framework so OpsHarness's evolve/evaluate scores RCA
-predictions byte-for-byte identically to it:
+Apart from the license and provenance headers, ``evaluation.py`` and
+``predictions.py`` match these TestOpsHarness sources byte for byte.
 
     TestOpsHarness/utils/evaluation.py   -> standard_eval/evaluation.py
     TestOpsHarness/utils/predictions.py  -> standard_eval/predictions.py
     Vendored from TestOpsHarness @ 02b68ca
 
-Both are stdlib-only and self-contained. **Do not edit them here** — divergence would
-silently break the cross-framework consistency that is the whole point. To pick up an
-upstream change, re-copy the two files and bump the commit above.
+Both modules use only the standard library. Keep scoring changes upstream so
+both projects produce the same verdicts. When syncing, preserve the headers
+and update the commit in both headers and this document.
 
 What they give us (used by ``evolve/score.py``):
 

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Repeated-run means/SD and paired, system-stratified incident-cluster bootstrap."""
 
 from __future__ import annotations

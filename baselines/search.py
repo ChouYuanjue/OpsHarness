@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Search every exported raw historical record; paginate without a top-k pool cap."""
 from __future__ import annotations
 

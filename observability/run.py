@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """OpsHarness Observability — turn an agent session into RCA trajectories.
 
 Works with both Claude Code and Codex (``--agent auto`` detects which produced the

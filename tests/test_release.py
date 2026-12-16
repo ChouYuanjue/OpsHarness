@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Exercise the public checkout and prepared configurations without any agents."""
 
 import hashlib

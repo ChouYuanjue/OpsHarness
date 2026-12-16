@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Evidence-oriented review for the evolver's source cohort only."""
 
 from __future__ import annotations

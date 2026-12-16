@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Validate local telemetry and emit an OpsHarness dataset configuration (stdlib).
 
 This preparation tool validates downloaded telemetry without reading labels.

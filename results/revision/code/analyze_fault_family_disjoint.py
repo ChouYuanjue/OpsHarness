@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Recompute author-confirmed final A@1 counts, preserving the replication unit.
 
 Three ONLINE inference repeats on fixed setup/evolve artifacts; no fabricated

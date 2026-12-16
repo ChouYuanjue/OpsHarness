@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Derive descriptive component and history-size tables from reported means."""
 from pathlib import Path
 import csv

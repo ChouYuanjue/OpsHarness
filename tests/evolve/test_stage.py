@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Stage environment lifecycle: create → modify → diff → promote → rounds → destroy."""
 
 import json

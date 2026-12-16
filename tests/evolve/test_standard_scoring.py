@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Standardized field-point scoring (aligned with the TestOpsHarness framework).
 
 evolve scores a diagnosis the same way the framework does: the final answer is the

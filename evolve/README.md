@@ -57,9 +57,9 @@ evolve experiments and the framework's batches are directly comparable:
   match = within tolerance. A `merge` variant collapses network-reason families to
   `network issue`.
 
-The scorer is **vendored verbatim** from the framework under `standard_eval/`
-(`evaluation.py` + `predictions.py`) — do not edit those; `score.py` is the thin adapter
-that maps an evolve dataset name → `(family, subset)` and drives them.
+The two modules in `standard_eval/` (`evaluation.py` and `predictions.py`) match
+TestOpsHarness except for their file headers. Keep scoring changes upstream.
+The adapter `score.py` maps each dataset name to `(family, subset)` and calls them.
 
 ## Stage environments (`stage.py`)
 
@@ -232,7 +232,7 @@ accepted change takes effect on the next diagnosis.
 
 | File | Responsibility |
 |------|----------------|
-| `standard_eval/` | **Vendored verbatim** from the framework (`evaluation.py` + `predictions.py`): the field-point scorer, Top-K, multi-fault DP, per-dataset reason normalizers, component canonicalization, merge-families. Do not edit. |
+| `standard_eval/` | Shared TestOpsHarness modules for field-point scoring, Top-K, multi-fault DP, per-dataset reason normalization, component canonicalization and family merging. Keep scoring changes upstream. |
 | `score.py` | Thin adapter over `standard_eval`: dataset name → `(family, subset)`; parse a trajectory's final text → standardized `root_causes`; `score_text` = the single ruler. |
 | `prompting.py` | Build the headless diagnose prompt with the dataset's `answer_format.md` (reason vocab + rank schema) injected when present, so staged runs emit a scorable answer. |
 | `groundtruth.py` | **Reader**: surface raw ground-truth/feedback content for the agent (no parsing). Reason canonicalization now lives in `standard_eval`. |

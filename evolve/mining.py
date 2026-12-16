@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Source-only trajectory triage for the evolver. Hints, never gate decisions."""
 
 from __future__ import annotations

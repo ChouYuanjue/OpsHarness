@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Tests for the Codex observability backend.
 
 Uses a tiny synthetic Codex rollout JSONL (the real ~/.codex/sessions schema) to

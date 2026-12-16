@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Reconstruct one measured diagnosis from a headless agent's public output."""
 
 from __future__ import annotations

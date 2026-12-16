@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Agent backend registry for OpsHarness observability.
 
 Each backend module exposes the same interface — ``AGENT``, ``resolve_session`` and

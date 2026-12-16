@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """PreToolUse hook: block access to ground truth files during diagnosis.
 
 Agent-agnostic. Works for both Claude Code and Codex, whose PreToolUse hook

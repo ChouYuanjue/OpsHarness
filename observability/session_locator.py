@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Locate Claude Code session rollout files.
 
 Claude Code stores one rollout JSONL per session under::

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Build the headless ``/ops-harness:diagnose`` prompt for stage runs.
 
 To score a diagnosis with the standardized evaluator, the diagnosis must emit the

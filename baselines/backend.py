@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Auditable headless coding-agent calls for baseline learning and diagnosis.
 
 No model API is called directly. Every invocation starts a fresh agent session;

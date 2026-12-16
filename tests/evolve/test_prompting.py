@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Headless diagnose prompt injection.
 
 To be scorable, a staged/testbench diagnosis must emit the standardized answer, so the

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Compile atomic data-plane proposals against the original live knowledge."""
 
 from __future__ import annotations

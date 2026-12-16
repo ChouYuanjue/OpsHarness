@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 # OpsHarness installer — make the skills + ground-truth guard discoverable by your agent.
 #
 #   scripts/install.sh [codex|claude|both]   (default: both)

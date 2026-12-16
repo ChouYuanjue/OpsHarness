@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Run an evolver's local measurement over prepared source tables, one query at a time.
 
 Use only inside a read-only author workspace. The host supplies tables/manifest.json

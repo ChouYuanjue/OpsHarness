@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Stage environments — isolated sandboxes where an *evolved harness* is built and tested.
 
 The evolve loop must never test proposals on the live harness. A **stage environment**

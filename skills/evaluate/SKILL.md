@@ -23,7 +23,7 @@ was right. Evaluate attaches that judgment: for each diagnosis it writes a sidec
 
 > **Scoring is the same ruler everywhere.** The diagnosis's final answer is the
 > standardized JSON (rank keys `"1".."5"`); scoring runs through the vendored
-> `evolve/standard_eval/` core (copied verbatim from the experiment framework), so an
+> `evolve/standard_eval/` core (only file headers differ from TestOpsHarness), so an
 > evolve evaluation and a framework batch evaluation produce byte-identical verdicts.
 
 To score a batch of exported predictions, use [evaluate_predictions.py](../../evaluation/evaluate_predictions.py)

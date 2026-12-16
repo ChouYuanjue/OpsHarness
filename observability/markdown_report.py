@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Render a trajectory dict into a human-readable Markdown summary.
 
 This produces a complete, detailed baseline report (metadata, tool-call table,

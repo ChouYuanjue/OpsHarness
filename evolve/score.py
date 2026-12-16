@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Standardized RCA scoring for evolve — a thin adapter over the vendored ``standard_eval`` core.
 
 evolve scores **exactly** the way the standardized experiment framework (TestOpsHarness)
@@ -6,7 +9,7 @@ does: a diagnosis's final answer is the standardized JSON (rank keys ``"1".."5"`
 truth is a unified ``root_causes`` list; scoring is **field-point** —
 ``Score = MatchedPoints / TotalPoints`` — with bitmask-DP optimal multi-fault assignment
 and Top-1/3/5 prefix scoring. All of that logic lives in ``evolve/standard_eval/``
-(vendored verbatim). This module only:
+(unchanged from TestOpsHarness apart from file headers). This module only:
 
 * maps an evolve dataset name → ``(family, subset)`` so the right reason normalizer and
   network-reason **merge group** apply (``family`` ∈ openrca / rcaeval / rcabench / aiops2025),

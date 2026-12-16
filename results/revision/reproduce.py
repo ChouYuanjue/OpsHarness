@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Rebuild revision numerical tables, or check a fresh rebuild without changing them."""
 from pathlib import Path
 import argparse

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Query-aware scoring: only the axes a query actually asks (non-null GT fields) score.
 
 OpenRCA queries ask for different field subsets (telecom reason-only, bank time-only,

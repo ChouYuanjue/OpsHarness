@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Claude Code observability backend.
 
 Thin façade over the original Claude-specific modules so every backend exposes the

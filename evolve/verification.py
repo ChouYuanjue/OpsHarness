@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Replay frozen cohorts and authorize promotion from per-diagnosis evidence."""
 
 from __future__ import annotations

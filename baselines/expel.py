@@ -1,3 +1,11 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: Apache-2.0
+#
+# ByteDance Ltd. and/or its affiliates modified this file on 2026-12-16.
+# The copyright notice above applies to these modifications.
+# Both the original ExpeL code and this adaptation are licensed under
+# the Apache License, Version 2.0. See licenses/ExpeL-LICENSE.
+
 """ExpeL's insight maintenance and experience retrieval adapted to RCA.
 
 Modified adaptation of LeapLabTHU/ExpeL, Apache-2.0, commit

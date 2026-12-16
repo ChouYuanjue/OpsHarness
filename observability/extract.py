@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Parse a Claude Code session JSONL into OpsHarness diagnosis trajectories.
 
 A *block* is one continuous OpsHarness activity — everything from a

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Audit reported full-lifecycle cost; do not synthesize calls, runs, or CIs."""
 from pathlib import Path
 from fractions import Fraction as F

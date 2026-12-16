@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Private, source-only evidence for a separate proposal author. Never a diagnosis input."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Validated, immutable-by-convention shared resolved-incident history.
 
 This module runs in the controller, before diagnosis. A history file is NOT a

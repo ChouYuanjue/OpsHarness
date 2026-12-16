@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """OpsHarness Evolve/Evaluate — deterministic substrate for the skills.
 
 The *reasoning* (read the ground-truth source, decide which entry matches a trajectory,

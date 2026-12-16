@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Recompute genuine author-supplied aggregate counts; never infer per-query outcomes.
 Writes a separate analysis bundle, leaving both input exports and older analyses intact.
 """

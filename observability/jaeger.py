@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """Ensure a local Jaeger is up before pushing traces — check, then auto-start.
 
 When the OTLP endpoint is local and unreachable, this brings Jaeger up on its

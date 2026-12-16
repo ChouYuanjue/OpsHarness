@@ -63,8 +63,8 @@ rule parsing/maintenance, and experience selection mechanisms from
 `e41ec9a24823e7b560c561ab191441b56d9bcefc`.
 
 Upstream authors: Andrew Zhao, Daniel Huang, Quentin Xu, Matthieu Lin, Yong-Jin Liu,
-and Gao Huang. The upstream source is distributed under Apache License 2.0; its
-license is retained verbatim in [licenses/ExpeL-LICENSE](licenses/ExpeL-LICENSE).
+and Gao Huang. Both the upstream source and `baselines/expel.py` are distributed
+under the [Apache License 2.0](licenses/ExpeL-LICENSE).
 The adaptation is modified code: RCA tasks and supplied evaluated trajectories
 replace the original benchmark environments, a coding-agent callback replaces direct
 model API calls, and the controller provides incremental history, isolation and

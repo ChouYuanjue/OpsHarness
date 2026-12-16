@@ -1,3 +1,6 @@
+# Copyright (c) 2026 ByteDance Ltd. and/or its affiliates
+# SPDX-License-Identifier: MIT
+
 """label.json carries the FULL incident truth for mining, while the score stays
 query-aware. A reason-only query: the score grades only reason (component truth is null),
 but ``full_truth`` still records the true component so evolve can mine localization.
