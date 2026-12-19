@@ -110,8 +110,26 @@ OpsHarness/
 | ExpeL-RCA | 53.37 ± 4.87 | 41.86 ± 5.76 | 55.49 ± 2.94 | 40.87 ± 5.08 | 47.90 |
 | **OpsHarness** | **64.41 ± 3.33** | **53.48 ± 2.65** | **63.05 ± 2.56** | **50.51 ± 2.50** | **57.86** |
 
-## Citation and license
 
-If you use OpsHarness in research, please cite *OpsHarness: A Self-Evolving Agent Harness for Automated Root Cause Analysis*. Cite the original benchmark and baseline authors for any resources you use.
+## Citation
+
+If you use OpsHarness in your research, please cite our paper:
+
+```bibtex
+@misc{huang2026generalagentsrcaexperts,
+      title={From General Agents to RCA Experts: A Self-Evolving Harness for Root Cause Analysis},
+      author={Haiyu Huang and Jiewei Lyu and Zhihan Jiang and Jinyang Liu and Xiao He and Tieying Zhang and Wu Xiang and Michael R. Lyu},
+      year={2026},
+      eprint={2608.25661},
+      archivePrefix={arXiv},
+      primaryClass={cs.SE},
+      url={https://arxiv.org/abs/2608.25661},
+}
+```
+
+Please also cite the original benchmark and baseline authors for any resources you use.
+
+## License
 
 OpsHarness is released under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependency licenses and the ExpeL adaptation. Contributions are welcome through the [contribution guide](CONTRIBUTING.md).
+
