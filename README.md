@@ -1,6 +1,6 @@
 # OpsHarness
 
-**A self-evolving root cause analysis (RCA) plugin for OpenAI Codex and Claude Code**
+**A self-evolving root cause analysis (RCA) plugin for general coding agent**
 
 [Quick start](#installation) · [Project website](https://opsharness.org/) · [Paper on arXiv](https://arxiv.org/abs/2608.25661) · [Components](#components) · [Self-evolution](#self-evolution) · [Repository layout](#repository-layout) · [Paper results](#paper-results) · [MIT license](LICENSE)
 
