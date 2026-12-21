@@ -1,10 +1,10 @@
 # OpsHarness
 
-**A self-evolving root cause analysis (RCA) plugin for general coding agent**
+**A self-evolving root cause analysis (RCA) plugin for OpenAI Codex and Claude Code**
 
-[Quick start](#installation) · [Components](#components) · [Self-evolution](#self-evolution) · [Repository layout](#repository-layout) · [Paper results](#paper-results) · [MIT license](LICENSE)
+[Quick start](#installation) · [Project website](https://opsharness.org/) · [Paper on arXiv](https://arxiv.org/abs/2608.25661) · [Components](#components) · [Self-evolution](#self-evolution) · [Repository layout](#repository-layout) · [Paper results](#paper-results) · [MIT license](LICENSE)
 
-OpsHarness equips general-purpose coding agents with the system knowledge, diagnostic tools and workflows an SRE uses to investigate microservice incidents.
+OpsHarness gives general-purpose coding agents the system knowledge, tools and workflows that site reliability engineers (SREs) use to investigate microservice incidents.
 
 Give your agent a time window and a symptom. It writes and runs Python against your metrics, logs and traces to determine **when the problem started, which component failed first and how the impact spread**. You get ranked causes and the evidence behind each one.
 
